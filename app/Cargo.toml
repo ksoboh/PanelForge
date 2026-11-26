@@ -1,0 +1,32 @@
+[package]
+name = "panelforge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "panelforge"
+path = "src/main.rs"
+
+# Console front, shipped as panelforge.com (see src/console.rs).
+[[bin]]
+name = "panelforge-console"
+path = "src/console.rs"
+
+[dependencies]
+anyhow.workspace = true
+panelforge-core.workspace = true
+panelforge-panels = { version = "0.1.0", path = "../crates/panels" }
+panelforge-render = { version = "0.1.0", path = "../crates/render" }
+panelforge-sensors-fps = { version = "0.1.0", path = "../crates/sensors-fps" }
+panelforge-sensors-hwinfo = { version = "0.1.0", path = "../crates/sensors-hwinfo" }
+panelforge-sensors-lhm = { version = "0.1.0", path = "../crates/sensors-lhm" }
+serde = { version = "1.0.229", features = ["derive"] }
+toml = "1.2.3"
+tray-icon = "0.27.0"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_Console", "Win32_System_LibraryLoader", "Win32_System_Power", "Win32_System_RemoteDesktop", "Win32_System_SystemServices"] }
+
+[build-dependencies]
+embed-resource = "3.0.12"

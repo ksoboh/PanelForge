@@ -1,0 +1,13 @@
+name = "Dash Green"
+author = "PanelForge"
+description = "Car-dashboard style: CPU and GPU temperature dials with needles and a HOT warning lamp, LED-segment load and power bars, hardware names, and a trip-computer strip for RAM, FPS and network. Original art."
+width = 320
+height = 480
+refresh_ms = 1000
+history = 60
+fonts = ["fonts/BebasNeue-Regular.otf", "fonts/Rubik-Regular.ttf", "fonts/Rubik-Bold.ttf"]
+
+[animation]
+file = "anim/glow.png"    # APNG, 24 frames, 100x40: soft green glow pulsing behind the clock (original art, docs/loops/make_loops.py)
+fps = 6
+area = [110, 0, 100, 40]

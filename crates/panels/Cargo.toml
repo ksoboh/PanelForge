@@ -1,0 +1,17 @@
+[package]
+name = "panelforge-panels"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+minifb = "0.29.0"
+panelforge-core.workspace = true
+serialport = "4.10.1"
+# Turing USB (HW rev 1.x) models: raw USB bulk + DES-CBC header + PNG/JPEG frames
+nusb = "0.2"
+des = "0.8"
+png = "0.18"
+jpeg-encoder = "0.7"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }

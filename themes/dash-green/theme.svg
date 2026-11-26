@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480">
+  <!-- Dash Green: two instrument dials (needle = temperature), LED-segment side bars, trip-computer strip.
+       Generated geometry: angle = -120 + 2.4 * value (0 = straight up). Text edges: x=16 / x=304, bar centres x=29 / x=291. -->
+  <defs>
+    <symbol id="ram" viewBox="0 0 24 24"><title>Memory stick</title><path fill-rule="evenodd" d="M2 6h20v10h-20zM4 8h16v6h-16zM5 9h3v3h-3zM9 9h3v3h-3zM13 9h3v3h-3zM17 9h3v3h-3zM3 17h9v2h-9zM14 17h7v2h-7z"/></symbol>
+    <symbol id="fps" viewBox="0 0 24 24"><title>Frame rate</title><path fill-rule="evenodd" d="M2 18a10 10 0 0 1 20 0h-2a8 8 0 0 0 -16 0zM2 18h20v2h-20z"/><path fill-rule="nonzero" d="M11 18 L16.6 9.4 L17.6 10.4 L13 18zM10.2 18a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/></symbol>
+    <symbol id="network" viewBox="0 0 24 24"><title>Network</title><path fill-rule="evenodd" d="M9 2h6v6h-6zM11 4h2v2h-2zM2 16h6v6h-6zM4 18h2v2h-2zM16 16h6v6h-6zM18 18h2v2h-2z"/><path fill-rule="nonzero" d="M11 8h2v4h-2zM4 11h16v2h-16zM4 13h2v3h-2zM18 13h2v3h-2z"/></symbol>
+    <radialGradient id="face" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0e2015"/><stop offset="1" stop-color="#040806"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- background with a hole at 110,0 100x40: the glow pulse (anim/glow.png) shows behind the clock -->
+  <path d="M0 0 H320 V480 H0 Z M110 0 V40 H210 V0 Z" fill="#040806" fill-rule="evenodd"/>
+
+  <!-- Top strip: date, time and uptime share centre line y=20 (cap boxes) -->
+  <text x="16" y="24" font-family="Rubik" font-size="12" fill="#3dff7a">{{day}} {{date:%-d %b}}</text>
+  <text x="160" y="29" font-family="Bebas Neue" font-size="26" fill="#d8ffe4" text-anchor="middle">{{time:%H:%M}}</text>
+  <text x="304" y="24" font-family="Rubik" font-size="12" fill="#3dff7a" text-anchor="end">UP {{uptime:%-Hh %Mm}}</text>
+
+  <!-- ===== CPU dial: centre 160,132, R 94, 0..100 °C over -120..120 degrees ===== -->
+  <circle cx="160" cy="132" r="98" fill="url(#face)"/>
+  <path d="M75.13 181 A98 98 0 1 1 244.87 181" fill="none" stroke="#1d5a33" stroke-width="1.5"/>
+  <path d="M250.5 122.49 A91 91 0 0 1 238.81 177.5" fill="none" stroke="#ff3b30" stroke-width="6" filter="url(#glow)"/>
+  <path d="M87.25 174 L78.59 179 M76.46 140.78 L66.51 141.83 M80.11 106.04 L70.6 102.95 M97.58 75.79 L90.14 69.1 M125.83 55.26 L121.77 46.13 M160 48 L160 38 M194.17 55.26 L198.23 46.13 M222.42 75.79 L229.86 69.1 M239.89 106.04 L249.4 102.95 M243.54 140.78 L253.49 141.83 M232.75 174 L241.41 179" stroke="#d8ffe4" stroke-width="2.5"/>
+  <path d="M76.31 159.19 L70.6 161.05 M72.48 122.8 L66.51 122.17 M83.79 88 L78.59 85 M108.27 60.81 L104.75 55.95 M141.7 45.92 L140.46 40.05 M178.3 45.92 L179.54 40.05 M211.73 60.81 L215.25 55.95 M236.21 88 L241.41 85 M247.52 122.8 L253.49 122.17 M243.69 159.19 L249.4 161.05" stroke="#3dff7a" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="97.65" y="173.25" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">0</text>
+  <text x="91.52" y="115" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">20</text>
+  <text x="130.71" y="71.47" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">40</text>
+  <text x="189.29" y="71.47" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">60</text>
+  <text x="228.48" y="115" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">80</text>
+  <text x="222.35" y="173.25" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">100</text>
+  <text x="160" y="92" font-family="Rubik" font-weight="700" font-size="12" fill="#3dff7a" text-anchor="middle">CPU</text>
+  <text x="160" y="107" font-family="Rubik" font-size="11" fill="#3dff7a" fill-opacity="0.75" text-anchor="middle">{{cpu.name:short.16}}</text>
+  <text x="160" y="190" font-family="Bebas Neue" font-size="40" fill="#d8ffe4" text-anchor="middle" data-bind="cpu.temp" data-kind="color-steps" data-steps="85:#ff3b30">{{cpu.temp}}<tspan font-size="18" fill="#3dff7a">°C</tspan></text>
+  <text x="160" y="207" font-family="Rubik" font-size="12" fill="#3dff7a" text-anchor="middle">{{cpu.clock:ghz.2}} GHz</text>
+  <path d="M156.5 132 L160 46 L163.5 132 L162 146 L158 146 Z" fill="#ff6a3d" filter="url(#glow)" data-bind="cpu.temp" data-min="0" data-max="100" data-kind="rotate" data-from="-120" data-to="120" data-cx="160" data-cy="132"/>
+  <circle cx="160" cy="132" r="8" fill="#0d1f14" stroke="#3dff7a" stroke-width="2"/>
+  <text x="29" y="58" font-family="Rubik" font-weight="700" font-size="11" fill="#3dff7a" text-anchor="middle">LOAD</text>
+  <g data-bind="cpu.load" data-min="0" data-max="100" data-kind="segments" data-off="0.15"><rect x="23" y="162" width="12" height="4" fill="#3dff7a"/><rect x="23" y="157" width="12" height="4" fill="#3dff7a"/><rect x="23" y="152" width="12" height="4" fill="#3dff7a"/><rect x="23" y="147" width="12" height="4" fill="#3dff7a"/><rect x="23" y="142" width="12" height="4" fill="#3dff7a"/><rect x="23" y="137" width="12" height="4" fill="#3dff7a"/><rect x="23" y="132" width="12" height="4" fill="#3dff7a"/><rect x="23" y="127" width="12" height="4" fill="#3dff7a"/><rect x="23" y="122" width="12" height="4" fill="#3dff7a"/><rect x="23" y="117" width="12" height="4" fill="#3dff7a"/><rect x="23" y="112" width="12" height="4" fill="#3dff7a"/><rect x="23" y="107" width="12" height="4" fill="#3dff7a"/><rect x="23" y="102" width="12" height="4" fill="#3dff7a"/><rect x="23" y="97" width="12" height="4" fill="#3dff7a"/><rect x="23" y="92" width="12" height="4" fill="#3dff7a"/><rect x="23" y="87" width="12" height="4" fill="#3dff7a"/><rect x="23" y="82" width="12" height="4" fill="#3dff7a"/><rect x="23" y="77" width="12" height="4" fill="#ff3b30"/><rect x="23" y="72" width="12" height="4" fill="#ff3b30"/><rect x="23" y="67" width="12" height="4" fill="#ff3b30"/></g>
+  <text x="29" y="188" font-family="Bebas Neue" font-size="20" fill="#d8ffe4" text-anchor="middle">{{cpu.load}}%</text>
+  <rect x="12.5" y="196.5" width="33" height="14" rx="3" fill="#120807" stroke="#3a1a16"/>
+  <text x="29" y="207" font-family="Rubik" font-weight="700" font-size="11" fill="#4a2420" text-anchor="middle">HOT</text>
+  <g data-bind="cpu.temp" data-kind="show-if" data-above="85"><rect x="12.5" y="196.5" width="33" height="14" rx="3" fill="#ff3b30" stroke="#ff3b30"/><text x="29" y="207" font-family="Rubik" font-weight="700" font-size="11" fill="#040806" text-anchor="middle">HOT</text></g>
+  <text x="291" y="58" font-family="Rubik" font-weight="700" font-size="11" fill="#3dff7a" text-anchor="middle">POWER</text>
+  <g data-bind="cpu.power" data-min="0" data-max="200" data-kind="segments" data-off="0.15"><rect x="285" y="162" width="12" height="4" fill="#3dff7a"/><rect x="285" y="157" width="12" height="4" fill="#3dff7a"/><rect x="285" y="152" width="12" height="4" fill="#3dff7a"/><rect x="285" y="147" width="12" height="4" fill="#3dff7a"/><rect x="285" y="142" width="12" height="4" fill="#3dff7a"/><rect x="285" y="137" width="12" height="4" fill="#3dff7a"/><rect x="285" y="132" width="12" height="4" fill="#3dff7a"/><rect x="285" y="127" width="12" height="4" fill="#3dff7a"/><rect x="285" y="122" width="12" height="4" fill="#3dff7a"/><rect x="285" y="117" width="12" height="4" fill="#3dff7a"/><rect x="285" y="112" width="12" height="4" fill="#3dff7a"/><rect x="285" y="107" width="12" height="4" fill="#3dff7a"/><rect x="285" y="102" width="12" height="4" fill="#3dff7a"/><rect x="285" y="97" width="12" height="4" fill="#3dff7a"/><rect x="285" y="92" width="12" height="4" fill="#3dff7a"/><rect x="285" y="87" width="12" height="4" fill="#3dff7a"/><rect x="285" y="82" width="12" height="4" fill="#3dff7a"/><rect x="285" y="77" width="12" height="4" fill="#ff3b30"/><rect x="285" y="72" width="12" height="4" fill="#ff3b30"/><rect x="285" y="67" width="12" height="4" fill="#ff3b30"/></g>
+  <text x="291" y="188" font-family="Bebas Neue" font-size="20" fill="#d8ffe4" text-anchor="middle">{{cpu.power}}W</text>
+  <rect x="274.5" y="196.5" width="33" height="14" rx="3" fill="#120807" stroke="#3a1a16"/>
+  <text x="291" y="207" font-family="Rubik" font-weight="700" font-size="11" fill="#4a2420" text-anchor="middle">PWR</text>
+  <g data-bind="cpu.power" data-kind="show-if" data-above="180"><rect x="274.5" y="196.5" width="33" height="14" rx="3" fill="#ff3b30" stroke="#ff3b30"/><text x="291" y="207" font-family="Rubik" font-weight="700" font-size="11" fill="#040806" text-anchor="middle">PWR</text></g>
+  <!-- ===== GPU dial: centre 160,310, R 94, 0..100 °C over -120..120 degrees ===== -->
+  <circle cx="160" cy="310" r="98" fill="url(#face)"/>
+  <path d="M75.13 359 A98 98 0 1 1 244.87 359" fill="none" stroke="#1d5a33" stroke-width="1.5"/>
+  <path d="M250.5 300.49 A91 91 0 0 1 238.81 355.5" fill="none" stroke="#ff3b30" stroke-width="6" filter="url(#glow)"/>
+  <path d="M87.25 352 L78.59 357 M76.46 318.78 L66.51 319.83 M80.11 284.04 L70.6 280.95 M97.58 253.79 L90.14 247.1 M125.83 233.26 L121.77 224.13 M160 226 L160 216 M194.17 233.26 L198.23 224.13 M222.42 253.79 L229.86 247.1 M239.89 284.04 L249.4 280.95 M243.54 318.78 L253.49 319.83 M232.75 352 L241.41 357" stroke="#d8ffe4" stroke-width="2.5"/>
+  <path d="M76.31 337.19 L70.6 339.05 M72.48 300.8 L66.51 300.17 M83.79 266 L78.59 263 M108.27 238.81 L104.75 233.95 M141.7 223.92 L140.46 218.05 M178.3 223.92 L179.54 218.05 M211.73 238.81 L215.25 233.95 M236.21 266 L241.41 263 M247.52 300.8 L253.49 300.17 M243.69 337.19 L249.4 339.05" stroke="#3dff7a" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="97.65" y="351.25" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">0</text>
+  <text x="91.52" y="293" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">20</text>
+  <text x="130.71" y="249.47" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">40</text>
+  <text x="189.29" y="249.47" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">60</text>
+  <text x="228.48" y="293" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">80</text>
+  <text x="222.35" y="351.25" font-family="Bebas Neue" font-size="15" fill="#d8ffe4" text-anchor="middle">100</text>
+  <text x="160" y="270" font-family="Rubik" font-weight="700" font-size="12" fill="#3dff7a" text-anchor="middle">GPU</text>
+  <text x="160" y="285" font-family="Rubik" font-size="11" fill="#3dff7a" fill-opacity="0.75" text-anchor="middle">{{gpu.name:short.16}}</text>
+  <text x="160" y="368" font-family="Bebas Neue" font-size="40" fill="#d8ffe4" text-anchor="middle" data-bind="gpu.temp" data-kind="color-steps" data-steps="85:#ff3b30">{{gpu.temp}}<tspan font-size="18" fill="#3dff7a">°C</tspan></text>
+  <text x="160" y="385" font-family="Rubik" font-size="12" fill="#3dff7a" text-anchor="middle">{{gpu.clock}} MHz</text>
+  <path d="M156.5 310 L160 224 L163.5 310 L162 324 L158 324 Z" fill="#ff6a3d" filter="url(#glow)" data-bind="gpu.temp" data-min="0" data-max="100" data-kind="rotate" data-from="-120" data-to="120" data-cx="160" data-cy="310"/>
+  <circle cx="160" cy="310" r="8" fill="#0d1f14" stroke="#3dff7a" stroke-width="2"/>
+  <text x="29" y="236" font-family="Rubik" font-weight="700" font-size="11" fill="#3dff7a" text-anchor="middle">LOAD</text>
+  <g data-bind="gpu.load" data-min="0" data-max="100" data-kind="segments" data-off="0.15"><rect x="23" y="340" width="12" height="4" fill="#3dff7a"/><rect x="23" y="335" width="12" height="4" fill="#3dff7a"/><rect x="23" y="330" width="12" height="4" fill="#3dff7a"/><rect x="23" y="325" width="12" height="4" fill="#3dff7a"/><rect x="23" y="320" width="12" height="4" fill="#3dff7a"/><rect x="23" y="315" width="12" height="4" fill="#3dff7a"/><rect x="23" y="310" width="12" height="4" fill="#3dff7a"/><rect x="23" y="305" width="12" height="4" fill="#3dff7a"/><rect x="23" y="300" width="12" height="4" fill="#3dff7a"/><rect x="23" y="295" width="12" height="4" fill="#3dff7a"/><rect x="23" y="290" width="12" height="4" fill="#3dff7a"/><rect x="23" y="285" width="12" height="4" fill="#3dff7a"/><rect x="23" y="280" width="12" height="4" fill="#3dff7a"/><rect x="23" y="275" width="12" height="4" fill="#3dff7a"/><rect x="23" y="270" width="12" height="4" fill="#3dff7a"/><rect x="23" y="265" width="12" height="4" fill="#3dff7a"/><rect x="23" y="260" width="12" height="4" fill="#3dff7a"/><rect x="23" y="255" width="12" height="4" fill="#ff3b30"/><rect x="23" y="250" width="12" height="4" fill="#ff3b30"/><rect x="23" y="245" width="12" height="4" fill="#ff3b30"/></g>
+  <text x="29" y="366" font-family="Bebas Neue" font-size="20" fill="#d8ffe4" text-anchor="middle">{{gpu.load}}%</text>
+  <rect x="12.5" y="374.5" width="33" height="14" rx="3" fill="#120807" stroke="#3a1a16"/>
+  <text x="29" y="385" font-family="Rubik" font-weight="700" font-size="11" fill="#4a2420" text-anchor="middle">HOT</text>
+  <g data-bind="gpu.temp" data-kind="show-if" data-above="85"><rect x="12.5" y="374.5" width="33" height="14" rx="3" fill="#ff3b30" stroke="#ff3b30"/><text x="29" y="385" font-family="Rubik" font-weight="700" font-size="11" fill="#040806" text-anchor="middle">HOT</text></g>
+  <text x="291" y="236" font-family="Rubik" font-weight="700" font-size="11" fill="#3dff7a" text-anchor="middle">POWER</text>
+  <g data-bind="gpu.power" data-min="0" data-max="450" data-kind="segments" data-off="0.15"><rect x="285" y="340" width="12" height="4" fill="#3dff7a"/><rect x="285" y="335" width="12" height="4" fill="#3dff7a"/><rect x="285" y="330" width="12" height="4" fill="#3dff7a"/><rect x="285" y="325" width="12" height="4" fill="#3dff7a"/><rect x="285" y="320" width="12" height="4" fill="#3dff7a"/><rect x="285" y="315" width="12" height="4" fill="#3dff7a"/><rect x="285" y="310" width="12" height="4" fill="#3dff7a"/><rect x="285" y="305" width="12" height="4" fill="#3dff7a"/><rect x="285" y="300" width="12" height="4" fill="#3dff7a"/><rect x="285" y="295" width="12" height="4" fill="#3dff7a"/><rect x="285" y="290" width="12" height="4" fill="#3dff7a"/><rect x="285" y="285" width="12" height="4" fill="#3dff7a"/><rect x="285" y="280" width="12" height="4" fill="#3dff7a"/><rect x="285" y="275" width="12" height="4" fill="#3dff7a"/><rect x="285" y="270" width="12" height="4" fill="#3dff7a"/><rect x="285" y="265" width="12" height="4" fill="#3dff7a"/><rect x="285" y="260" width="12" height="4" fill="#3dff7a"/><rect x="285" y="255" width="12" height="4" fill="#ff3b30"/><rect x="285" y="250" width="12" height="4" fill="#ff3b30"/><rect x="285" y="245" width="12" height="4" fill="#ff3b30"/></g>
+  <text x="291" y="366" font-family="Bebas Neue" font-size="20" fill="#d8ffe4" text-anchor="middle">{{gpu.power}}W</text>
+  <rect x="274.5" y="374.5" width="33" height="14" rx="3" fill="#120807" stroke="#3a1a16"/>
+  <text x="291" y="385" font-family="Rubik" font-weight="700" font-size="11" fill="#4a2420" text-anchor="middle">PWR</text>
+  <g data-bind="gpu.power" data-kind="show-if" data-above="400"><rect x="274.5" y="374.5" width="33" height="14" rx="3" fill="#ff3b30" stroke="#ff3b30"/><text x="291" y="385" font-family="Rubik" font-weight="700" font-size="11" fill="#040806" text-anchor="middle">PWR</text></g>
+  <!-- ===== Trip computer strip: y 396..470, three 96-wide columns centred at 64 / 160 / 256 ===== -->
+  <rect x="16.5" y="396.5" width="287" height="73" rx="10" fill="#08130c" stroke="#1d5a33"/>
+  <path d="M112 408 V458 M208 408 V458" stroke="#1d5a33"/>
+  <use href="#ram" x="40.32" y="402.82" width="16" height="16" fill="#3dff7a"/>
+  <text x="61.66" y="415" font-family="Rubik" font-weight="700" font-size="11" fill="#3dff7a">RAM</text>
+  <text x="64" y="443" font-family="Bebas Neue" font-size="30" fill="#d8ffe4" text-anchor="middle">{{ram.load}}%</text>
+  <text x="64" y="459" font-family="Rubik" font-size="11" fill="#3dff7a" text-anchor="middle">{{ram.used:.1}} GB used</text>
+  <use href="#fps" x="137.79" y="401.82" width="16" height="16" fill="#3dff7a"/>
+  <text x="159.12" y="415" font-family="Rubik" font-weight="700" font-size="11" fill="#3dff7a">FPS</text>
+  <text x="160" y="443" font-family="Bebas Neue" font-size="30" fill="#d8ffe4" text-anchor="middle">{{fps}}</text>
+  <text x="160" y="459" font-family="Rubik" font-size="11" fill="#3dff7a" text-anchor="middle">1% low {{fps.low1}}</text>
+  <use href="#network" x="233.67" y="403.15" width="16" height="16" fill="#3dff7a"/>
+  <text x="255.00" y="415" font-family="Rubik" font-weight="700" font-size="11" fill="#3dff7a">NET</text>
+  <text x="256" y="443" font-family="Bebas Neue" font-size="30" fill="#d8ffe4" text-anchor="middle">{{net.down:mb.1}}</text>
+  <text x="256" y="459" font-family="Rubik" font-size="11" fill="#3dff7a" text-anchor="middle">MB/s down</text>
+</svg>

@@ -1,0 +1,53 @@
+name: Release
+# Push a tag like v0.1.0 -> builds on windows-latest and attaches the zip + setup to a GitHub Release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Check the tag matches Cargo.toml
+        shell: pwsh
+        run: |
+          $v = (Select-String Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "tag $env:GITHUB_REF_NAME but Cargo.toml says $v" }
+
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup --no-progress -y }
+
+      - run: cargo test --workspace --locked
+
+      # LHM DLLs come from the LibreHardwareMonitorLib NuGet package; PresentMon and PawnIO
+      # are downloaded from their official releases and SHA-256 checked (scripts/package.ps1).
+      - name: Package
+        shell: pwsh
+        run: ./scripts/package.ps1
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-FileHash dist/PanelForge-Setup.exe, dist/PanelForge-portable.zip -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content dist/SHA256SUMS.txt
+
+      - name: GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create $env:GITHUB_REF_NAME
+          dist/PanelForge-Setup.exe dist/PanelForge-portable.zip dist/SHA256SUMS.txt
+          --title "PanelForge $env:GITHUB_REF_NAME" --generate-notes

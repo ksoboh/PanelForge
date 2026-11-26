@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanelForge icons</title>
+<style>
+  :root { --bg:#16181c; --panel:#1f2228; --line:#2e323a; --text:#e6e8eb; --dim:#9aa1ab; --accent:#4cc2ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:16px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:15px; margin:0; }
+  .dim { color:var(--dim); font-size:12px; }
+  table { border-collapse:collapse; margin:16px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:middle; }
+  th { font-size:12px; color:var(--dim); font-weight:500; text-transform:uppercase; letter-spacing:.06em; }
+  td.sw { background:#000; }
+  td.sw svg { display:inline-block; vertical-align:middle; margin-right:10px; }
+  td code { font:12px ui-monospace, monospace; color:var(--dim); }
+  button { background:#2a2e35; color:var(--text); border:1px solid #3a3f48; border-radius:4px; padding:4px 10px; font:inherit; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  input[type=range] { accent-color:var(--accent); }
+  #err { color:#ffb347; margin:16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PanelForge hardware icons</h1>
+  <label>Colour <input type="color" id="col" value="#ffffff"></label>
+  <label>Fill level <input type="range" id="lvl" min="0" max="100" value="60"> <output id="lvlOut">60%</output></label>
+  <span class="dim">Source: icons/icons.svg (built by icons/make_icons.py). Sizes shown at 1:1 screen pixels.</span>
+</header>
+<div id="err"></div>
+<div id="lib" hidden></div>
+<table>
+  <thead><tr><th>id</th><th>outline 16 / 24 / 32 / 48</th><th>solid 24 / 48</th><th>fill level 48</th><th>recipe</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script>
+"use strict";
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const icon = (id, size, fill) => `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><use href="#${id}" width="${size}" height="${size}" fill="${fill}"/></svg>`;
+
+// The fill-level recipe, exactly as a theme writes it (mask works on the device renderer; clipPath + use does not).
+function recipe(id, x, y, s, key, col, empty) {
+  return `<mask id="lvl-${id}" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${s}" height="${s}">
+  <use href="#${id}-fill" x="${x}" y="${y}" width="${s}" height="${s}" fill="#fff"/>
+</mask>
+<use href="#${id}-fill" x="${x}" y="${y}" width="${s}" height="${s}" fill="${empty}"/>
+<g mask="url(#lvl-${id})">
+  <rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${col}" data-bind="${key}" data-min="0" data-max="100" data-kind="bar-y"/>
+</g>
+<use href="#${id}" x="${x}" y="${y}" width="${s}" height="${s}" fill="${col}"/>`;
+}
+const KEY = { cpu: "cpu.temp", gpu: "gpu.temp", ram: "ram.load", ssd: "disk.c.load", hdd: "disk.d.load", nvme: "disk.c.load", fan: "cpu.fan",
+  motherboard: "cpu.load", network: "net.down", thermometer: "cpu.temp", power: "cpu.power", clock: "cpu.load", fps: "fps", drive: "disk.c.load", cooler: "cpu.temp" };
+
+function draw() {
+  const col = $("col").value, lvl = +$("lvl").value, ids = [...$("lib").querySelectorAll("symbol")].map(s => s.id);
+  $("lvlOut").textContent = lvl + "%";
+  $("rows").innerHTML = ids.filter(id => !/-(solid|fill)$/.test(id)).map(id => {
+    const solid = ids.includes(id + "-solid");
+    // fill-level demo: the recipe at 48 px with the bar-y applied by hand (the theme renderer does this from the sensor)
+    const demo = recipe(id, 0, 0, 48, KEY[id], col, "#333").replace(/(<rect x="0" y=")0(" width="48" height=")48(")/, `$1${48 - 48 * lvl / 100}$2${48 * lvl / 100}$3`);
+    return `<tr><td><b>${id}</b><br><span class="dim">${$("lib").querySelector("#" + id + " title")?.textContent || ""}</span></td>
+      <td class="sw">${[16, 24, 32, 48].map(s => icon(id, s, col)).join("")}</td>
+      <td class="sw">${solid ? icon(id + "-solid", 24, col) + icon(id + "-solid", 48, col) : '<span class="dim">-</span>'}</td>
+      <td class="sw"><svg width="48" height="48" viewBox="0 0 48 48">${demo.replaceAll(`lvl-${id}`, `demo-${id}`)}</svg></td>
+      <td><button data-id="${id}">Copy recipe</button></td></tr>`;
+  }).join("");
+  for (const b of document.querySelectorAll("button[data-id]")) b.onclick = () => {
+    const id = b.dataset.id, syms = [id, id + "-fill"].map(k => $("lib").querySelector("#" + k).outerHTML).join("\n");
+    navigator.clipboard.writeText(`<!-- in <defs> -->\n${syms}\n\n<!-- where the icon goes (x, y, size 48) -->\n${recipe(id, 0, 0, 48, KEY[id], "#ffffff", "#333333")}`);
+    b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy recipe", 1200);
+  };
+}
+$("col").oninput = draw; $("lvl").oninput = draw;
+fetch("../../icons/icons.svg").then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(t => { $("lib").innerHTML = t; draw(); })
+  .catch(() => { $("err").textContent = "Couldn't read icons/icons.svg: serve the repo over http (py -m http.server 8765 in the repo root) and open /tools/preview/icons.html."; });
+</script>
+</body>
+</html>

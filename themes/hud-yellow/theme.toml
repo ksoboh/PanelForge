@@ -1,0 +1,13 @@
+name = "HUD Yellow"
+author = "PanelForge"
+description = "Angled-panel HUD in hazard yellow: CPU/GPU chip icons that fill with temperature, big temperatures, 12 per-core load bars, a 60-second GPU load graph, a slowly turning gem in the header, RAM and FPS tiles. Original art."
+width = 320
+height = 480
+refresh_ms = 1000
+history = 60
+fonts = ["fonts/BebasNeue-Regular.otf", "fonts/Roboto-Medium.ttf", "fonts/Roboto-Bold.ttf"]
+
+[animation]
+file = "anim/gem.png"     # APNG, 30 frames, 40x34: a low-poly gem turning slowly (original art, docs/loops/make_loops.py)
+fps = 6
+area = [140, 2, 40, 34]

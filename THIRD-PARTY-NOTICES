@@ -1,0 +1,69 @@
+PanelForge third-party notices
+==============================
+
+PanelForge itself is licensed under the GNU General Public License v3.0 or later
+(see LICENSE). It ships, unmodified, the third-party components below. Full licence
+texts are in the "licenses" folder next to this file.
+
+------------------------------------------------------------------------------
+LibreHardwareMonitorLib 0.9.6                                  (lhm\ folder)
+  Licence: Mozilla Public License 2.0          licenses\MPL-2.0.txt
+  Source:  https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
+  Used unmodified, from the LibreHardwareMonitorLib NuGet package.
+
+DiskInfoToolkit 1.1.2, RAMSPDToolkit-NDD 1.4.2, BlackSharp.Core 1.0.4  (lhm\)
+  Copyright (c) Blacktempel
+  Licence: Mozilla Public License 2.0          licenses\MPL-2.0.txt
+  Source:  https://github.com/Blacktempel/DiskInfoToolkit
+           https://github.com/Blacktempel/RAMSPDToolkit
+           https://github.com/Blacktempel/BlackSharp
+
+HidSharp 2.6.4                                                 (lhm\)
+  Copyright 2010-2025 James F. Bellinger
+  Licence: Apache License 2.0                  licenses\HidSharp-Apache-2.0.txt
+  Source:  https://software.seekye.com/hidsharp
+
+System.Memory, System.Buffers, System.Numerics.Vectors,
+System.Runtime.CompilerServices.Unsafe, System.CodeDom,
+System.Security.AccessControl, System.Security.Principal.Windows,
+System.Threading.AccessControl                                 (lhm\)
+  Copyright (c) .NET Foundation and Contributors
+  Licence: MIT                                 licenses\dotnet-MIT.txt
+  Source:  https://github.com/dotnet/runtime, https://github.com/dotnet/maintenance-packages
+
+------------------------------------------------------------------------------
+Intel PresentMon 2.6.0                                         (PresentMon.exe)
+  Copyright (C) Intel Corporation
+  Licence: MIT                                 licenses\PresentMon-MIT.txt
+  Source:  https://github.com/GameTechDev/PresentMon
+  Official release binary, unmodified (SHA-256 checked when the release is built).
+
+------------------------------------------------------------------------------
+PawnIO 2.2.0 (kernel driver, installed by PanelForge-Setup.exe if missing;
+the portable zip carries PawnIO_setup.exe)
+  Copyright (C) namazso
+  Licence: GNU General Public License v2.0 or later, with the PawnIO
+           linking exception                   licenses\PawnIO-GPL-2.0.txt
+  Source:  https://github.com/namazso/PawnIO (driver)
+           https://github.com/namazso/PawnIO.Modules (modules)
+  Binary:  official signed setup, https://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0
+           (SHA-256 1f519a22e47187f70a1379a48ca604981c4fcf694f4e65b734aaa74a9fba3032)
+  PanelForge does not modify PawnIO and talks to it only through LibreHardwareMonitorLib.
+  Uninstalling PanelForge leaves PawnIO installed because other tools share it; remove
+  it from Windows "Installed apps" if you no longer want it.
+
+------------------------------------------------------------------------------
+Fonts inside the example themes (themes\<name>\fonts\, each with its licence file)
+  Roboto            Apache License 2.0           (Google)
+  Rubik             SIL Open Font License 1.1
+  Bebas Neue        SIL Open Font License 1.1
+
+------------------------------------------------------------------------------
+Screen protocols
+  The USB screen drivers follow the protocols documented by
+  turing-smart-screen-python (GPL-3.0), https://github.com/mathoudebine/turing-smart-screen-python
+
+------------------------------------------------------------------------------
+Rust crates
+  panelforge.exe statically links open-source Rust crates (MIT, Apache-2.0, BSD,
+  Zlib, MPL-2.0 and similar). A release build appends the exact list below.

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanelForge theme preview</title>
+<style>
+  :root { --bg:#16181c; --panel:#1f2228; --line:#2e323a; --text:#e6e8eb; --dim:#9aa1ab; --accent:#4cc2ff; --warn:#ffb347; --bad:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:15px; margin:0 12px 0 0; }
+  main { display:flex; flex-wrap:wrap; gap:16px; padding:16px; align-items:flex-start; }
+  #stagewrap { background:repeating-conic-gradient(#222 0 25%, #2a2a2a 0 50%) 0 0/16px 16px; padding:12px; border:1px solid var(--line); }
+  /* font:initial so theme text without a bundled font falls back like resvg (Times), not to this page's font */
+  /* black = an unlit panel pixel; the moving background (canvas) sits under the SVG */
+  #stage { font:initial; line-height:0; position:relative; background:#000; }
+  #stage svg { display:block; position:relative; }
+  #anim { position:absolute; left:0; top:0; }
+  aside { flex:1 1 360px; min-width:300px; display:grid; gap:12px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px; }
+  section h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:0 0 8px; }
+  button, select, label.btn { background:#2a2e35; color:var(--text); border:1px solid #3a3f48; border-radius:4px; padding:5px 10px; font:inherit; cursor:pointer; }
+  button:hover, label.btn:hover { border-color:var(--accent); }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  #keys { display:grid; grid-template-columns:auto 1fr 74px auto; gap:4px 8px; align-items:center; font:12px ui-monospace, monospace; max-height:360px; overflow:auto; }
+  #keys output { text-align:right; }
+  #warn li { color:var(--warn); } #warn li.bad { color:var(--bad); } #warn ul { margin:0; padding-left:18px; } #warn .ok { color:#7bd88f; }
+  #measure { font:11px ui-monospace, monospace; white-space:pre; overflow:auto; max-height:300px; margin:0; }
+  .hidden { display:none !important; }
+  .dim { color:var(--dim); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PanelForge preview</h1>
+  <label class="btn">Open theme folder… <input id="pickDir" type="file" webkitdirectory class="hidden"></label>
+  <label class="btn hidden" id="pickDataBtn">Load sample-data.json… <input id="pickData" type="file" accept=".json" class="hidden"></label>
+  <span id="themeName" class="dim">No theme loaded. Pick a folder that holds theme.toml + theme.svg, or open with ?theme=../../themes/NAME over http.</span>
+  <span style="flex:1"></span>
+  <a href="icons.html" style="color:var(--accent)">Icons</a>
+  <label>Zoom <select id="zoom"><option>1</option><option selected>2</option><option>3</option></select></label>
+</header>
+<main>
+  <div id="stagewrap"><div id="stage"><canvas id="anim"></canvas><div id="svghost"></div></div></div>
+  <aside>
+    <section>
+      <h2>Values</h2>
+      <div class="row">
+        <label><input type="radio" name="mode" value="sample" checked> Sample values</label>
+        <label><input type="radio" name="mode" value="sweep"> Sweep all</label>
+        <label><input type="checkbox" id="animate"> Animate values</label>
+        <label id="bgWrap" class="hidden"><input type="checkbox" id="bgOn" checked> Moving background</label>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <input type="range" id="sweep" min="0" max="100" value="50" style="flex:1">
+        <output id="sweepOut" style="width:44px;text-align:right">50%</output>
+      </div>
+      <div class="row">
+        <button data-p="0">0%</button><button data-p="50">50%</button><button data-p="100">100%</button>
+        <span class="dim">Sweep moves every sensor through its sample min..max range.</span>
+      </div>
+    </section>
+    <section>
+      <h2>Check</h2>
+      <div class="row"><label><input type="checkbox" id="boxes"> Show boxes of live parts + measurements</label></div>
+      <div id="warn"></div>
+      <pre id="measure" class="hidden"></pre>
+    </section>
+    <section>
+      <h2>Sensors used by this theme</h2>
+      <div id="keys"></div>
+      <p class="dim">“off” simulates a missing sensor (text shows --).</p>
+    </section>
+  </aside>
+</main>
+<script>
+"use strict";
+// ===== State =====
+const S = { files:null, base:null, toml:{}, pristine:null, data:{}, values:{}, off:new Set(), hist:{}, mode:"sample", p:50, warnings:[], fontFamilies:new Set(), capRatio:{}, blobUrls:[] };
+const $ = id => document.getElementById(id);
+const PH = /\{\{\s*([^}:\s]+)\s*(?::([^}]*))?\}\}/g;   // {{key}} or {{key:fmt}}
+const BUILTIN = new Set(["time", "date", "day"]);
+
+// ===== File access: picked folder (file://) or http base URL =====
+async function getFile(path) {
+  path = path.replace(/^\.\//, "");
+  if (S.files) { const f = S.files.get(path); if (!f) throw new Error("missing file " + path); return f; }
+  const r = await fetch(S.base + path); if (!r.ok) throw new Error("missing file " + path + " (" + r.status + ")"); return r.blob();
+}
+
+// ===== Minimal TOML: key = "str" | number | bool | ["a","b"] | [1,2]; [section] keys become "section.key" =====
+function parseToml(src) {
+  const out = {}; let sec = "";
+  for (let line of src.split(/\r?\n/)) {
+    line = line.replace(/\s+#.*$/, "").trim();
+    if (!line || line[0] === "#") continue;
+    const sm = line.match(/^\[([A-Za-z0-9_.-]+)\]$/); if (sm) { sec = sm[1] + "."; continue; }
+    const m = line.match(/^([A-Za-z0-9_.-]+)\s*=\s*(.+)$/); if (!m) continue;
+    let v = m[2].trim();
+    if (v[0] === "[") v = v.includes('"') ? [...v.matchAll(/"([^"]*)"/g)].map(x => x[1]) : v.slice(1, -1).split(",").map(Number);
+    else if (v[0] === '"') v = v.slice(1, v.lastIndexOf('"'));
+    else if (v === "true" || v === "false") v = v === "true";
+    else v = Number(v);
+    out[sec + m[1]] = v;
+  }
+  return out;
+}
+
+// ===== Fonts: register bundled fonts under the family name inside the file (like fontdb) =====
+function fontInfo(buf) {
+  const d = new DataView(buf), n = d.getUint16(4), tables = {};
+  for (let i = 0; i < n; i++) { const o = 12 + 16 * i; tables[String.fromCharCode(d.getUint8(o), d.getUint8(o+1), d.getUint8(o+2), d.getUint8(o+3))] = d.getUint32(o + 8); }
+  const names = {}, no = tables.name;
+  if (no !== undefined) {
+    const cnt = d.getUint16(no + 2), so = no + d.getUint16(no + 4);
+    for (let i = 0; i < cnt; i++) {
+      const r = no + 6 + 12 * i, pid = d.getUint16(r), lid = d.getUint16(r + 4), nid = d.getUint16(r + 6), len = d.getUint16(r + 8), off = so + d.getUint16(r + 10);
+      if (pid === 3 && (lid === 0x409 || !names[nid])) { let s = ""; for (let k = 0; k < len; k += 2) s += String.fromCharCode(d.getUint16(off + k)); names[nid] = s; }
+    }
+  }
+  const os2 = tables["OS/2"], upm = d.getUint16(tables.head + 18);
+  const cap = os2 !== undefined && d.getUint16(os2) >= 2 ? d.getInt16(os2 + 88) / upm : 0.7;
+  return { family: names[16] || names[1] || "?", weight: os2 !== undefined ? d.getUint16(os2 + 4) : 400, italic: os2 !== undefined && (d.getUint16(os2 + 62) & 1) === 1, cap };
+}
+async function loadFonts(list) {
+  for (const p of list || []) {
+    try {
+      const buf = await (await getFile(p)).arrayBuffer(), fi = fontInfo(buf);
+      const face = new FontFace(fi.family, buf, { weight: String(fi.weight), style: fi.italic ? "italic" : "normal" });
+      await face.load(); document.fonts.add(face); S.fontFamilies.add(fi.family.toLowerCase()); S.capRatio[fi.family.toLowerCase()] = fi.cap;
+    } catch (e) { warn("Font " + p + " failed: " + e.message, true); }
+  }
+}
+
+// ===== Formatting (rules: docs/THEME-GUIDE-FOR-AI.md, "Text placeholders") =====
+const BYTES = { b:1, kb:1024, mb:1024**2, gb:1024**3, tb:1024**4 };
+function fmtNumber(r, fmt) {
+  const m = (fmt || "").match(/^(gb|mb|ghz|k)?(?:\.(\d))?$/);
+  if (!m) { warn(`Unknown format ":${fmt}"`); return fmtNumber(r, ""); }
+  let v = r.value; const conv = m[1];
+  if (conv === "gb" || conv === "mb") {
+    const u = BYTES[(r.unit || "").toLowerCase().replace("/s", "")];
+    if (u) v = v * u / BYTES[conv]; else warn(`":${fmt}" on unit "${r.unit}" (needs B, KB, MB, GB or TB)`);
+  } else if (conv === "ghz") v = v / 1000;
+  else if (conv === "k") v = v / 1000;
+  const dec = m[2] !== undefined ? +m[2] : (conv ? 1 : 0);
+  const f = 10 ** dec; return (Math.sign(v) * Math.round(Math.abs(v) * f) / f).toFixed(dec);   // half away from zero, like Rust f64::round
+}
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const pad = n => String(n).padStart(2, "0");
+function strftime(d, f) {
+  // "%-H" style (chrono): drop the leading zero
+  return f.replace(/%(-?)([HMSIpPdmyYaAbB%])/g, (_, nz, c) => { const v = String(({
+    H: pad(d.getHours()), M: pad(d.getMinutes()), S: pad(d.getSeconds()), I: pad(d.getHours() % 12 || 12), p: d.getHours() < 12 ? "AM" : "PM", P: d.getHours() < 12 ? "am" : "pm",
+    d: pad(d.getDate()), m: pad(d.getMonth() + 1), y: pad(d.getFullYear() % 100), Y: d.getFullYear(),
+    a: DAYS[d.getDay()].slice(0, 3), A: DAYS[d.getDay()], b: MONTHS[d.getMonth()].slice(0, 3), B: MONTHS[d.getMonth()], "%": "%" })[c]); return nz ? v.replace(/^0(?=\d)/, "") : v; });
+}
+function fmtDuration(sec, f) {
+  sec = Math.max(0, Math.floor(sec)); const hasD = f.includes("%d");
+  const D = Math.floor(sec / 86400), H = hasD ? Math.floor(sec / 3600) % 24 : Math.floor(sec / 3600);
+  return f.replace(/%(-?)([dHMS%])/g, (_, nz, c) => { const v = String(({ d: D, H: pad(H), M: pad(Math.floor(sec / 60) % 60), S: pad(sec % 60), "%": "%" })[c]); return nz ? v.replace(/^0(?=\d)/, "") : v; });
+}
+// ":short" drops vendor and marketing words from hardware names: "NVIDIA GeForce RTX 3060" -> "RTX 3060",
+// "AMD Ryzen 5 5600X 6-Core Processor" -> "Ryzen 5 5600X", "Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz" -> "i7-10700K"
+function shortName(t) {
+  return t.replace(/\s*@.*$/, "").replace(/\((R|TM)\)|[®™]/gi, "")
+    .replace(/\b(NVIDIA|GeForce|AMD|Radeon|Intel|Corporation|CPU|Processor|Graphics|with)\b|\b\d+-Core\b|\bCore\b(?=\s+(i\d|Ultra))/gi, "")
+    .replace(/\s+/g, " ").trim() || t;
+}
+function formatKey(key, fmt) {
+  if (BUILTIN.has(key)) return strftime(new Date(), fmt || { time: "%H:%M", date: "%d.%m.%Y", day: "%a" }[key]);
+  const r = reading(key); if (!r) return "--";
+  if (r.text != null) {   // text formats: "short", ".N", "short.N"
+    const m = (fmt || "").match(/^(short)?(?:\.(\d+))?$/); if (!m) { warn(`Unknown format ":${fmt}" on a name`); return r.text; }
+    const t = m[1] ? shortName(r.text) : r.text;
+    return m[2] !== undefined && t.length > +m[2] ? t.slice(0, +m[2]).trimEnd() + "\u2026" : t;
+  }
+  if (key === "uptime") return fmtDuration(r.value, fmt || "%H:%M");
+  return fmtNumber(r, fmt);
+}
+function reading(key) {
+  if (S.off.has(key) || !(key in S.values)) return null;
+  const v = S.values[key], d = S.data[key] || {};
+  return d.text != null ? { value: 0, unit: "", text: d.text } : Number.isFinite(v) ? { value: v, unit: d.unit || "" } : null;
+}
+
+// ===== Apply one frame to a fresh clone of the pristine SVG =====
+function num(el, a, d) { const v = el.getAttribute(a); return v === null || v === "" ? d : Number(v); }
+function applyFrame(svg) {
+  // text placeholders
+  for (const t of svg.querySelectorAll("text, tspan")) for (const n of t.childNodes)
+    if (n.nodeType === 3 && n.data.includes("{{")) n.data = n.data.replace(PH, (_, k, f) => formatKey(k, f));
+  // bound elements
+  for (const el of svg.querySelectorAll("[data-bind]")) {
+    const key = el.getAttribute("data-bind"), r = reading(key), min = num(el, "data-min", 0), max = num(el, "data-max", 100);
+    const frac = r ? Math.min(1, Math.max(0, (r.value - min) / ((max - min) || 1))) : 0;
+    for (const kind of (el.getAttribute("data-kind") || "").split(/\s+/).filter(Boolean)) {
+      if (kind === "bar-x") el.setAttribute("width", num(el, "width", 0) * frac);
+      else if (kind === "bar-y") { const h0 = num(el, "height", 0), y0 = num(el, "y", 0); el.setAttribute("height", h0 * frac); el.setAttribute("y", y0 + h0 - h0 * frac); }
+      else if (kind === "arc") el.setAttribute("stroke-dasharray", `${+(frac * 100).toFixed(3)} 1000`);
+      else if (kind === "rotate") {
+        const a = num(el, "data-from", -135) + frac * (num(el, "data-to", 135) - num(el, "data-from", -135));
+        el.setAttribute("transform", `${el.getAttribute("transform") || ""} rotate(${+a.toFixed(3)} ${num(el, "data-cx", 0)} ${num(el, "data-cy", 0)})`.trim());
+      } else if (kind === "graph") {
+        const w = num(el, "data-w", 0), h = num(el, "data-h", 0), N = S.toml.history || 60, hs = S.hist[key] || [];
+        el.setAttribute("points", hs.length < 2 ? "" : hs.map((v, i) => {
+          const f = Math.min(1, Math.max(0, (v - min) / ((max - min) || 1)));
+          return `${+(w * (N - hs.length + i) / (N - 1)).toFixed(2)},${+(h - f * h).toFixed(2)}`; }).join(" "));
+      } else if (kind === "show-if") {
+        const ab = el.getAttribute("data-above"), be = el.getAttribute("data-below");
+        const vis = r && (ab === null || r.value > +ab) && (be === null || r.value < +be);
+        if (!vis) el.setAttribute("display", "none");
+      } else if (kind === "segments") {
+        // first round(frac * n) children lit; data-on/data-off = colour (fill, or stroke if the child has fill="none") or opacity 0..1
+        const kids = [...el.children], lit = Math.round(frac * kids.length), on = el.getAttribute("data-on"), off = el.getAttribute("data-off") ?? "0.15";
+        kids.forEach((c, i) => {
+          const v = i < lit ? on : off; if (v === null) return;
+          if (/^[\d.]+$/.test(v)) c.setAttribute("opacity", v);
+          else c.setAttribute(el.getAttribute("data-target") || (c.getAttribute("fill") === "none" ? "stroke" : "fill"), v);
+        });
+      } else if (kind === "color-steps") {
+        if (!r) continue;
+        const steps = (el.getAttribute("data-steps") || "").split(",").map(s => s.split(":")).map(([t, c]) => [+t, (c || "").trim()]).sort((a, b) => a[0] - b[0]);
+        let col = null; for (const [t, c] of steps) if (r.value >= t) col = c;
+        const target = el.getAttribute("data-target") || (el.getAttribute("fill") === "none" ? "stroke" : "fill");
+        if (col) el.setAttribute(target, col);
+      }
+    }
+  }
+}
+
+// ===== Lint the theme once at load (things that render differently in Rust or break the contract) =====
+const KNOWN = /^(cpu\.(temp|load|clock|power|fan|voltage|core\d+\.load)|gpu\.(temp|hotspot|load|clock|mem_clock|power|fan|voltage|vram_used|vram_total|vram_load)|ram\.(used|total|load)|disk\.[a-z]\.(used|free|load|temp|read|write)|net\.(down|up)|fps|fps\.low1|fan\.[a-z0-9_]+\.rpm|(cpu|gpu|ram|board|net|disk\.[a-z])\.name|time|date|day|uptime|lhm:.+|hwinfo:.+)$/;
+const KINDS = new Set(["bar-x", "bar-y", "arc", "rotate", "graph", "show-if", "color-steps", "segments"]);
+function lint(svg) {
+  const T = S.toml;
+  if (!T.width || !T.height) warn("theme.toml needs width and height", true);
+  if (+svg.getAttribute("width") !== T.width || +svg.getAttribute("height") !== T.height) warn(`theme.svg width/height (${svg.getAttribute("width")}x${svg.getAttribute("height")}) must equal theme.toml (${T.width}x${T.height})`, true);
+  for (const k of usedKeys(svg)) if (!KNOWN.test(k)) warn(`Unknown sensor key "${k}"`, true);
+  for (const el of svg.querySelectorAll("[data-bind]")) {
+    const tag = el.tagName, id = `<${tag}${el.id ? " id=" + el.id : ""} data-bind=${el.getAttribute("data-bind")}>`;
+    const kinds = (el.getAttribute("data-kind") || "").split(/\s+/).filter(Boolean);
+    if (!kinds.length) warn(id + " has no data-kind", true);
+    for (const k of kinds) {
+      if (!KINDS.has(k)) warn(`${id}: unknown data-kind "${k}"`, true);
+      if ((k === "bar-x" || k === "bar-y") && tag !== "rect") warn(`${id}: ${k} works on <rect> only`, true);
+      if (k === "arc" && el.getAttribute("pathLength") !== "100") warn(`${id}: arc needs pathLength="100"`, true);
+      if (k === "graph" && (tag !== "polyline" || !el.hasAttribute("data-w") || !el.hasAttribute("data-h"))) warn(`${id}: graph needs <polyline> with data-w and data-h`, true);
+      if (k === "rotate" && (!el.hasAttribute("data-cx") || !el.hasAttribute("data-cy"))) warn(`${id}: rotate needs data-cx and data-cy`, true);
+      if (k === "color-steps" && !el.hasAttribute("data-steps")) warn(`${id}: color-steps needs data-steps`, true);
+      if (k === "segments" && (tag !== "g" || el.children.length < 2)) warn(`${id}: segments needs a <g> with the segments as its children`, true);
+      if (k === "show-if" && !el.hasAttribute("data-above") && !el.hasAttribute("data-below")) warn(`${id}: show-if needs data-above or data-below`, true);
+    }
+  }
+  // every text must name a bundled font (resvg has no system fallback for theme text)
+  for (const t of svg.querySelectorAll("text")) {
+    const fam = (getComputedStyle(t).fontFamily || "").split(",")[0].replace(/["']/g, "").trim().toLowerCase();
+    if (!S.fontFamilies.has(fam)) { warn(`Text "${t.textContent.trim().slice(0, 24)}" uses font "${fam}", which is not a bundled font in theme.toml fonts`, true); break; }
+  }
+  for (const t of svg.querySelectorAll("text, tspan")) for (const n of t.childNodes)
+    if (n.nodeType === 3 && /[{}]/.test(n.data.replace(PH, ""))) warn(`Stray brace in text "${n.data.trim().slice(0, 30)}": placeholders are {{key}} or {{key:format}}`, true);
+  if (svg.querySelector("style")) warn("<style> found: put fill/stroke/font as attributes; the renderer reads attributes on bound elements");
+  if (svg.querySelector("foreignObject, script, animate, animateTransform, set")) warn("foreignObject, script and SVG animation tags are not rendered on the device; use data-kind and [animation] instead", true);
+  if (svg.querySelector("clipPath use")) warn("<use> inside <clipPath> is not drawn on the device; for fill-level icons use a <mask> (docs: Hardware icons)", true);
+  for (const u of svg.querySelectorAll("use")) { const h = (u.getAttribute("href") || u.getAttribute("xlink:href") || ""); if (h.startsWith("#") && !svg.querySelector(h.replace(/([.:])/g, "\$1"))) warn(`<use href="${h}">: no element with that id in this theme; copy the <symbol> from icons/icons.svg into <defs>`, true); }
+  for (const f of svg.querySelectorAll("feGaussianBlur")) if (parseFloat(f.getAttribute("stdDeviation")) > 6) warn(`Blur stdDeviation ${f.getAttribute("stdDeviation")} is heavy for a USB screen; keep glows at 6 or less`);
+  for (const t of svg.querySelectorAll("text")) { const fs = parseFloat(getComputedStyle(t).fontSize); if (fs < 11) { warn(`Text "${t.textContent.trim().slice(0, 24)}" is ${fs}px: below 11px is unreadable on a 3.5" screen`); } }
+}
+function usedKeys(svg) {
+  const ks = new Set();
+  for (const t of svg.querySelectorAll("text, tspan")) for (const n of t.childNodes) if (n.nodeType === 3) for (const m of n.data.matchAll(PH)) ks.add(m[1]);
+  for (const el of svg.querySelectorAll("[data-bind]")) ks.add(el.getAttribute("data-bind"));
+  return [...ks].sort();
+}
+function warn(msg, bad) { if (!S.warnings.some(w => w.msg === msg)) { S.warnings.push({ msg, bad }); showWarnings(); } }
+function showWarnings() {
+  $("warn").innerHTML = S.warnings.length ? "<ul>" + S.warnings.map(w => `<li class="${w.bad ? "bad" : ""}"></li>`).join("") + "</ul>" : (S.pristine ? '<span class="ok">No problems found.</span>' : "");
+  [...$("warn").querySelectorAll("li")].forEach((li, i) => li.textContent = S.warnings[i].msg);
+}
+
+// ===== Values: sample / sweep / animate, and graph history =====
+function valueAt(key, p) { const d = S.data[key]; return !d ? NaN : d.text != null ? 0 : d.min + (d.max - d.min) * p / 100; }
+function setValues() { for (const k in S.data) S.values[k] = S.data[k].text != null ? 0 : S.mode === "sample" ? S.data[k].value : valueAt(k, S.p); }
+function prefillHistory(flat) {
+  const N = S.toml.history || 60;
+  for (const k in S.data) if (S.data[k].text == null) S.hist[k] = Array.from({ length: N }, (_, i) => {
+    if (flat) return S.values[k];
+    const d = S.data[k], span = Math.abs(d.max - d.min);   // gentle deterministic wiggle so graphs show a line
+    return Math.min(Math.max(d.min, d.max), Math.max(Math.min(d.min, d.max), S.values[k] + span * 0.08 * Math.sin(i * 0.7 + k.length) * Math.cos(i * 0.23)));
+  });
+}
+function pushHistory() { const N = S.toml.history || 60; for (const k in S.values) { (S.hist[k] ||= []).push(S.values[k]); if (S.hist[k].length > N) S.hist[k].shift(); } }
+
+// ===== Render =====
+function render() {
+  if (!S.pristine) return;
+  const svg = S.pristine.cloneNode(true);
+  applyFrame(svg);
+  const z = +$("zoom").value; svg.setAttribute("width", S.toml.width * z); svg.setAttribute("height", S.toml.height * z);
+  $("svghost").replaceChildren(svg);
+  Object.assign($("anim").style, { width: S.toml.width * z + "px", height: S.toml.height * z + "px" });
+  if ($("boxes").checked) drawBoxes(svg);
+  for (const o of document.querySelectorAll("#keys output")) { const r = reading(o.dataset.key); o.textContent = !r ? "--" : r.text != null ? "text" : +r.value.toFixed(2); }
+}
+function liveElements(svg) { return [...svg.querySelectorAll("text[data-pf-live], [data-bind]")]; }
+function drawBoxes(svg) {
+  const NS = "http://www.w3.org/2000/svg", g = document.createElementNS(NS, "g"), rows = [];
+  g.setAttribute("pointer-events", "none"); svg.appendChild(g);
+  const rootInv = svg.getScreenCTM().inverse();
+  for (const el of liveElements(svg)) {
+    if (el.getAttribute("display") === "none") continue;
+    const b = el.getBBox(), m = rootInv.multiply(el.getScreenCTM());
+    if (el.tagName === "text" && el.getNumberOfChars()) {   // text: cap-height box (baseline up to cap height), what the eye sees for digits and capitals
+      const cs = getComputedStyle(el), fam = cs.fontFamily.split(",")[0].replace(/["']/g, "").trim().toLowerCase();
+      const base = el.getStartPositionOfChar(0).y, capH = (S.capRatio[fam] || 0.7) * parseFloat(cs.fontSize);
+      b.y = base - capH; b.height = capH;
+    }
+    const pts = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m));
+    const vx = S.pristine.viewBox.baseVal, sc = vx && vx.width ? vx.width / S.toml.width : 1;  // user units per px
+    const x0 = Math.min(...pts.map(p => p.x)) * sc, x1 = Math.max(...pts.map(p => p.x)) * sc, y0 = Math.min(...pts.map(p => p.y)) * sc, y1 = Math.max(...pts.map(p => p.y)) * sc;
+    const r = document.createElementNS(NS, "rect");
+    Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: "none", stroke: el.tagName === "text" ? "#ff00ff" : "#00e5ff", "stroke-width": 0.5, "stroke-dasharray": "2 1" }).forEach(([k, v]) => r.setAttribute(k, v));
+    g.appendChild(r);
+    const label = el.tagName === "text" ? JSON.stringify(el.textContent.trim()).slice(0, 22) : `<${el.tagName}> ${el.getAttribute("data-bind")}`;
+    rows.push(`${label.padEnd(24)} x ${x0.toFixed(1).padStart(6)}..${x1.toFixed(1).padStart(6)}  cx ${((x0 + x1) / 2).toFixed(1).padStart(6)}   y ${y0.toFixed(1).padStart(6)}..${y1.toFixed(1).padStart(6)}  cy ${((y0 + y1) / 2).toFixed(1).padStart(6)}`);
+  }
+  $("measure").textContent = "Boxes in theme px. Text: x = advance box, y = cap-height box (baseline to top of capitals/digits)\n" + rows.join("\n");
+}
+
+// ===== Load a theme =====
+async function loadTheme() {
+  S.warnings = []; S.fontFamilies.clear(); S.blobUrls.forEach(URL.revokeObjectURL); S.blobUrls = [];
+  S.toml = parseToml(await (await getFile("theme.toml")).text());
+  S.toml.history ||= 60; S.toml.refresh_ms ||= 1000;
+  await loadFonts(S.toml.fonts);
+  const doc = new DOMParser().parseFromString(await (await getFile("theme.svg")).text(), "image/svg+xml");
+  if (doc.querySelector("parsererror")) { warn("theme.svg is not valid XML: " + doc.querySelector("parsererror").textContent.slice(0, 200), true); return; }
+  const svg = document.importNode(doc.documentElement, true);
+  if (!svg.hasAttribute("viewBox")) svg.setAttribute("viewBox", `0 0 ${svg.getAttribute("width")} ${svg.getAttribute("height")}`);
+  for (const el of svg.querySelectorAll("image, use")) {   // images: relative paths inside the theme folder
+    for (const attr of ["href", "xlink:href"]) {
+      const h = el.getAttribute(attr); if (!h || /^(data:|#)/.test(h)) continue;
+      if (/^[a-z]+:/i.test(h) || h.startsWith("/")) { warn(`Image "${h}" must be a relative path inside the theme folder`, true); continue; }
+      try { const u = URL.createObjectURL(await getFile(h)); S.blobUrls.push(u); el.setAttribute(attr, u); } catch (e) { warn(e.message, true); }
+    }
+  }
+  for (const t of svg.querySelectorAll("text")) if (t.textContent.includes("{{")) t.setAttribute("data-pf-live", "1");  // marks live text for the box overlay
+  S.pristine = svg;
+  $("themeName").textContent = `${S.toml.name || "?"} by ${S.toml.author || "?"}, ${S.toml.width}x${S.toml.height}, refresh ${S.toml.refresh_ms} ms`;
+  // lint needs the svg in the document for computed styles
+  $("svghost").replaceChildren(svg.cloneNode(true)); lint($("svghost").firstChild);
+  await loadAnimation();
+  buildKeyRows(usedKeys(svg));
+  setValues(); prefillHistory(S.mode !== "sample"); render(); restartTimer(); showWarnings();
+}
+function buildKeyRows(keys) {
+  const box = $("keys"); box.replaceChildren();
+  for (const k of keys) {
+    if (BUILTIN.has(k)) continue;
+    if (!S.data[k] && !/^(lhm|hwinfo):/.test(k) && KNOWN.test(k)) warn(`No sample value for "${k}" in sample-data.json`);
+    const d = S.data[k] || (S.data[k] = { value: 50, unit: "", min: 0, max: 100 });
+    const name = document.createElement("span"); name.textContent = k;
+    const sl = d.text != null ? Object.assign(document.createElement("input"), { type: "text", value: d.text })
+      : Object.assign(document.createElement("input"), { type: "range", min: Math.min(d.min, d.max), max: Math.max(d.min, d.max), step: Math.abs(d.max - d.min) / 200 || 1, value: d.value });
+    const out = document.createElement("output"); out.dataset.key = k;
+    const off = document.createElement("label"); off.innerHTML = '<input type="checkbox"> off';
+    sl.oninput = () => { if (d.text != null) d.text = sl.value; else { S.values[k] = +sl.value; pushHistory(); } render(); };
+    off.firstChild.onchange = e => { e.target.checked ? S.off.add(k) : S.off.delete(k); render(); };
+    box.append(name, sl, out, off);
+  }
+}
+
+// ===== Moving background: [animation] file (GIF/APNG or folder of numbered PNGs), fps, area = [x, y, w, h] =====
+// Frames are drawn under the SVG at area (default: whole screen). Off = first frame as a still background.
+const A = { frames: [], i: 0, timer: null };
+async function loadAnimation() {
+  clearInterval(A.timer); A.frames = []; A.i = 0; A.info = "";
+  const T = S.toml, file = T["animation.file"], cv = $("anim");
+  cv.width = T.width; cv.height = T.height; cv.getContext("2d").clearRect(0, 0, T.width, T.height);
+  $("bgWrap").classList.toggle("hidden", !file); if (!file) return;
+  const area = T["animation.area"] || [0, 0, T.width, T.height], fps = Math.min(12, Math.max(2, T["animation.fps"] || 6));   // SPEC: default 6, range 2-12
+  try {
+    if (/\.(gif|a?png)$/i.test(file)) {
+      const blob = await getFile(file);
+      if (!("ImageDecoder" in window)) { warn("This browser can't split animation frames (use Chrome or Edge); showing a still frame"); A.frames = [await createImageBitmap(blob)]; }
+      else {
+        const dec = new ImageDecoder({ data: await blob.arrayBuffer(), type: /\.gif$/i.test(file) ? "image/gif" : "image/png" });
+        await dec.tracks.ready;
+        for (let i = 0; i < dec.tracks.selectedTrack.frameCount; i++) { const { image } = await dec.decode({ frameIndex: i }); A.frames.push(await createImageBitmap(image)); image.close(); }
+      }
+    } else {   // folder of numbered PNGs (0.png / 000.png / 0000.png ...)
+      const dir = file.replace(/\/?$/, "/");
+      if (S.files) for (const k of [...S.files.keys()].filter(k => k.startsWith(dir) && /\.png$/i.test(k)).sort(new Intl.Collator(undefined, { numeric: true }).compare)) A.frames.push(await createImageBitmap(S.files.get(k)));
+      else for (let i = 0; i < 10000; i++) {
+        let b = null; for (const n of [String(i).padStart(3, "0"), i, String(i).padStart(4, "0")]) { try { b = await getFile(dir + n + ".png"); break; } catch {} }
+        if (b) A.frames.push(await createImageBitmap(b)); else if (A.frames.length || i > 1) break;
+      }
+    }
+  } catch (e) { warn("Animation: " + e.message, true); return; }
+  if (!A.frames.length) { warn(`Animation "${file}" has no frames`, true); return; }
+  const f0 = A.frames[0];
+  if (f0.width !== area[2] || f0.height !== area[3]) warn(`Animation frames are ${f0.width}x${f0.height} but area is ${area[2]}x${area[3]}: they will be stretched`);
+  // cost on USB = screen pixels that change per frame; counted in 16 px tiles, last frame -> first included (the loop)
+  const oc = new OffscreenCanvas(area[2], area[3]).getContext("2d", { willReadFrequently: true }), px = A.frames.map(fr => { oc.clearRect(0, 0, area[2], area[3]); oc.drawImage(fr, 0, 0, area[2], area[3]); return oc.getImageData(0, 0, area[2], area[3]).data; });
+  let tiles = 0;
+  for (let i = 0; i < px.length && px.length > 1; i++) {
+    const a = px[i], b = px[(i + 1) % px.length], hit = new Set();
+    for (let k = 0; k < a.length; k += 4) if (a[k] !== b[k] || a[k + 1] !== b[k + 1] || a[k + 2] !== b[k + 2]) { const q = k / 4; hit.add(((q / area[2] | 0) >> 4) * 1000 + ((q % area[2]) >> 4)); }
+    tiles += hit.size;
+  }
+  const pct = Math.round(100 * (tiles / Math.max(1, px.length)) * 256 / (T.width * T.height));
+  A.info = `${A.frames.length} frames at ${fps} fps, about ${pct}% of the screen changes per frame`;
+  $("bgWrap").title = A.info;
+  if (pct > 25) warn(`Moving background changes about ${pct}% of the screen per frame: too much for a USB screen, aim for under 25%`);
+  const draw = () => { const c = cv.getContext("2d"); c.clearRect(area[0], area[1], area[2], area[3]); c.drawImage(A.frames[A.i], area[0], area[1], area[2], area[3]); };
+  draw();
+  A.timer = setInterval(() => { A.i = $("bgOn").checked ? (A.i + 1) % A.frames.length : 0; draw(); }, 1000 / fps);
+}
+
+// ===== Timer: refresh_ms like the app; animate sweeps 0->100->0 over 6 s =====
+let timer = null, animT0 = 0;
+function restartTimer() {
+  clearInterval(timer); let last = 0;
+  timer = setInterval(() => {
+    const now = performance.now();
+    if ($("animate").checked) {
+      const ph = ((now - animT0) / 6000) % 1; S.p = Math.round((ph < 0.5 ? ph * 2 : 2 - ph * 2) * 1000) / 10;
+      S.mode = "sweep"; document.querySelector('input[value=sweep]').checked = true; $("sweep").value = S.p; $("sweepOut").textContent = S.p + "%";
+      setValues();
+    }
+    if (now - last >= S.toml.refresh_ms) { last = now; if ($("animate").checked) pushHistory(); render(); }
+    else if ($("animate").checked) render();
+  }, 50);
+}
+
+// ===== UI wiring =====
+$("pickDir").onchange = async e => {
+  const fs = [...e.target.files]; if (!fs.length) return;
+  const root = fs[0].webkitRelativePath.split("/")[0];
+  S.files = new Map(fs.map(f => [f.webkitRelativePath.slice(root.length + 1), f])); S.base = null;
+  try { await loadTheme(); } catch (err) { warn(err.message, true); }
+};
+$("pickData").onchange = async e => { S.data = JSON.parse(await e.target.files[0].text()); for (const k of Object.keys(S.data)) if (k[0] === "_") delete S.data[k]; $("pickDataBtn").classList.add("hidden"); if (S.pristine) loadTheme(); };
+document.querySelectorAll("input[name=mode]").forEach(r => r.onchange = () => { S.mode = r.value; setValues(); prefillHistory(S.mode !== "sample"); render(); });
+$("sweep").oninput = () => { S.p = +$("sweep").value; $("sweepOut").textContent = S.p + "%"; S.mode = "sweep"; document.querySelector('input[value=sweep]').checked = true; setValues(); prefillHistory(true); render(); };
+document.querySelectorAll("button[data-p]").forEach(b => b.onclick = () => { $("animate").checked = false; $("sweep").value = b.dataset.p; $("sweep").oninput(); });
+$("animate").onchange = () => { animT0 = performance.now(); };
+$("zoom").onchange = render;
+$("boxes").onchange = () => { $("measure").classList.toggle("hidden", !$("boxes").checked); render(); };
+
+// For scripted checks (e.g. an AI driving the preview): pf.load("../../themes/x/"), pf.set(p), pf.measure()
+window.pf = {
+  state: S,
+  async load(base) { S.base = base.endsWith("/") ? base : base + "/"; S.files = null; await loadTheme(); },
+  set(p) { $("animate").checked = false; $("sweep").value = p; $("sweep").oninput(); },
+  sample() { document.querySelector('input[value=sample]').click(); },
+  measure() { $("boxes").checked = true; $("boxes").onchange(); return $("measure").textContent; },
+  warnings: () => S.warnings.map(w => w.msg),
+  animInfo: () => A.info || "",
+  // Reference cases for the format rules; the Rust renderer should give the same strings. Returns failures ([] = all pass).
+  selftest() {
+    const r = (value, unit) => ({ value, unit }), d = new Date(2026, 10, 26, 9, 5, 7), cases = [
+      [fmtNumber(r(63.4, "°C"), ""), "63"], [fmtNumber(r(12.46, "GB"), ".1"), "12.5"], [fmtNumber(r(1536, "MB"), "gb.1"), "1.5"],
+      [fmtNumber(r(12288, "MB"), "gb"), "12.0"], [fmtNumber(r(5600000, "B/s"), "mb.1"), "5.3"], [fmtNumber(r(4950, "MHz"), "ghz.2"), "4.95"],
+      [fmtNumber(r(1807, "RPM"), "k.1"), "1.8"], [strftime(d, "%H:%M"), "09:05"], [strftime(d, "%-I:%M %p"), "9:05 AM"], [strftime(d, "%-I:%M %P"), "9:05 am"],
+      [strftime(d, "%a %-d %b %Y"), "Thu 26 Nov 2026"],
+      [shortName("NVIDIA GeForce RTX 3060"), "RTX 3060"], [shortName("AMD Ryzen 5 5600X 6-Core Processor"), "Ryzen 5 5600X"],
+      [shortName("Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz"), "i7-10700K"], [shortName("AMD Radeon RX 7800 XT"), "RX 7800 XT"],
+      [shortName("Intel(R) Core(TM) Ultra 7 155H"), "Ultra 7 155H"], [shortName("KINGSTON SNV2S2000G"), "KINGSTON SNV2S2000G"], [fmtDuration(15780, "%-Hh %Mm"), "4h 23m"], [fmtDuration(90061, "%dd %H:%M:%S"), "1d 01:01:01"],
+    ];
+    return cases.filter(([got, want]) => got !== want).map(([got, want]) => `got ${got}, want ${want}`);
+  },
+};
+
+(async () => {
+  try { const r = await fetch("sample-data.json"); S.data = await r.json(); for (const k of Object.keys(S.data)) if (k[0] === "_") delete S.data[k]; }
+  catch { $("pickDataBtn").classList.remove("hidden"); warn("Opened from disk: browsers block reading sample-data.json. Click “Load sample-data.json…” (it is next to this file), or serve the repo over http."); }
+  const t = new URLSearchParams(location.search).get("theme");
+  if (t) try { await pf.load(t); } catch (e) { warn(e.message, true); }
+})();
+</script>
+</body>
+</html>

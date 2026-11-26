@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480">
+  <!-- HUD Yellow: angled panels with tabs and hazard hatching, chip icons that fill with temperature, per-core bars, GPU load graph.
+       Grid: outer margin 8, inner text edges x=20 / x=300, right value column starts x=196. -->
+  <defs>
+    <symbol id="cpu-solid" viewBox="0 0 24 24"><title>Processor (solid)</title><path fill-rule="evenodd" d="M5 5h14v14h-14zM7 7h2v2h-2zM8 2h2v3h-2zM11 2h2v3h-2zM14 2h2v3h-2zM8 19h2v3h-2zM11 19h2v3h-2zM14 19h2v3h-2zM2 8h3v2h-3zM2 11h3v2h-3zM2 14h3v2h-3zM19 8h3v2h-3zM19 11h3v2h-3zM19 14h3v2h-3z"/></symbol>
+    <symbol id="gpu-solid" viewBox="0 0 24 24"><title>Graphics card (solid)</title><path fill-rule="evenodd" d="M3 6h19v12h-19zM5.5 11.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0zM7.5 11.5a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0zM13.0 11.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0zM15.0 11.5a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0zM1 4h2v17h-2zM7 18h10v3h-10z"/></symbol>
+    <symbol id="ram" viewBox="0 0 24 24"><title>Memory stick</title><path fill-rule="evenodd" d="M2 6h20v10h-20zM4 8h16v6h-16zM5 9h3v3h-3zM9 9h3v3h-3zM13 9h3v3h-3zM17 9h3v3h-3zM3 17h9v2h-9zM14 17h7v2h-7z"/></symbol>
+    <symbol id="fps" viewBox="0 0 24 24"><title>Frame rate</title><path fill-rule="evenodd" d="M2 18a10 10 0 0 1 20 0h-2a8 8 0 0 0 -16 0zM2 18h20v2h-20z"/><path fill-rule="nonzero" d="M11 18 L16.6 9.4 L17.6 10.4 L13 18zM10.2 18a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/></symbol>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#f5e000"/></pattern>
+    <pattern id="hatchdim" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="4" fill="#4d4708"/></pattern>
+  </defs>
+  <path d="M0 0 H320 V480 H0 Z M140 2 V36 H180 V2 Z" fill="#050504" fill-rule="evenodd"/>
+  <!-- header: time cap box 9..30, date centred on the same line (y 19.5) -->
+  <text x="20" y="30" font-family="Bebas Neue" font-size="30" fill="#f5e000">{{time:%H:%M}}</text>
+  <text x="300" y="23.4" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f" text-anchor="end">{{day}} {{date:%d.%m.%Y}}</text>
+  <path d="M96 19.5 H132 M188 19.5 H220" stroke="#4d4708" stroke-dasharray="2 3"/>
+
+  <!-- ===== CPU panel: tab 40..60, frame 60..218, inner x 20..300 ===== -->
+  <path d="M8 72 L20 60 H312 V206 L300 218 H8 Z" fill="#0e0d06" fill-rule="evenodd"/>
+  <path d="M8 72 L20 60 H312 V206 L300 218 H8 Z" fill="none" stroke="#f5e000" stroke-width="1.5"/>
+  <path d="M20 40 H88 L108 60 H20 Z" fill="#f5e000"/>
+  <text x="28" y="56.3" font-family="Bebas Neue" font-size="18" fill="#050504">CPU</text>
+  <!-- hardware name, centred on the tab's centre line y=50; short form (no vendor words), at most 18 characters so long names never reach the hatching -->
+  <text x="116" y="53.9" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">{{cpu.name:short.18}}</text>
+  <path d="M248 52 H312 V60 H240 Z" fill="url(#hatch)"/>
+  <mask id="lvlCPU" maskUnits="userSpaceOnUse" x="14.67" y="70.0" width="64" height="64"><use href="#cpu-solid" x="14.67" y="70.0" width="64" height="64" fill="#fff"/></mask>
+  <use href="#cpu-solid" x="14.67" y="70.0" width="64" height="64" fill="#26240a"/>
+  <g mask="url(#lvlCPU)">
+    <rect x="14.67" y="70.0" width="64" height="64" fill="#f5e000" data-bind="cpu.temp" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="85:#ff3b4a"/>
+  </g>
+  <rect x="40.00" y="95.33" width="13.33" height="13.33" fill="none" stroke="#050504" stroke-width="2"/>
+  <!-- temperature: Bebas 56, cap 39.2, centred on the chip centre line y=102 -->
+  <text x="94" y="121.6" font-family="Bebas Neue" font-size="56" fill="#fff6b0" data-bind="cpu.temp" data-kind="color-steps" data-steps="85:#ff3b4a">{{cpu.temp}}<tspan font-size="24" fill="#f5e000">°C</tspan></text>
+  <text x="196" y="89" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">LOAD</text>
+  <text x="300" y="89" font-family="Bebas Neue" font-size="20" fill="#fff6b0" text-anchor="end">{{cpu.load}}%</text>
+  <text x="196" y="109" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">CLOCK</text>
+  <text x="300" y="109" font-family="Bebas Neue" font-size="20" fill="#fff6b0" text-anchor="end">{{cpu.clock:ghz.2}} GHZ</text>
+  <text x="196" y="129" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">POWER</text>
+  <text x="300" y="129" font-family="Bebas Neue" font-size="20" fill="#fff6b0" text-anchor="end">{{cpu.power}} W</text>
+  <path d="M196 136 H300" stroke="#4d4708"/>
+  <text x="20" y="152" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">CORE LOAD</text>
+  <text x="300" y="152" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f" text-anchor="end">AVG {{cpu.load}}%</text>
+  <rect x="20" y="160" width="16" height="46" fill="#26240a"/><rect x="20" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core0.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+  <rect x="44" y="160" width="16" height="46" fill="#26240a"/><rect x="44" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core1.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+  <rect x="68" y="160" width="16" height="46" fill="#26240a"/><rect x="68" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core2.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+  <rect x="92" y="160" width="16" height="46" fill="#26240a"/><rect x="92" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core3.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+  <rect x="116" y="160" width="16" height="46" fill="#26240a"/><rect x="116" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core4.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+  <rect x="140" y="160" width="16" height="46" fill="#26240a"/><rect x="140" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core5.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+  <rect x="164" y="160" width="16" height="46" fill="#26240a"/><rect x="164" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core6.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+  <rect x="188" y="160" width="16" height="46" fill="#26240a"/><rect x="188" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core7.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+  <rect x="212" y="160" width="16" height="46" fill="#26240a"/><rect x="212" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core8.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+  <rect x="236" y="160" width="16" height="46" fill="#26240a"/><rect x="236" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core9.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+  <rect x="260" y="160" width="16" height="46" fill="#26240a"/><rect x="260" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core10.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+  <rect x="284" y="160" width="16" height="46" fill="#26240a"/><rect x="284" y="160" width="16" height="46" fill="#f5e000" data-bind="cpu.core11.load" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="90:#ff3b4a"/>
+
+  <!-- ===== GPU panel: tab 226..246, frame 246..404, inner x 20..300 ===== -->
+  <path d="M8 258 L20 246 H312 V392 L300 404 H8 Z" fill="#0e0d06" fill-rule="evenodd"/>
+  <path d="M8 258 L20 246 H312 V392 L300 404 H8 Z" fill="none" stroke="#f5e000" stroke-width="1.5"/>
+  <path d="M20 226 H88 L108 246 H20 Z" fill="#f5e000"/>
+  <text x="28" y="242.3" font-family="Bebas Neue" font-size="18" fill="#050504">GPU</text>
+  <!-- hardware name, centred on the tab's centre line y=236; short form (no vendor words), at most 18 characters so long names never reach the hatching -->
+  <text x="116" y="239.9" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">{{gpu.name:short.18}}</text>
+  <path d="M248 238 H312 V246 H240 Z" fill="url(#hatch)"/>
+  <mask id="lvlGPU" maskUnits="userSpaceOnUse" x="17.33" y="254.67" width="64" height="64"><use href="#gpu-solid" x="17.33" y="254.67" width="64" height="64" fill="#fff"/></mask>
+  <use href="#gpu-solid" x="17.33" y="254.67" width="64" height="64" fill="#26240a"/>
+  <g mask="url(#lvlGPU)">
+    <rect x="17.33" y="254.67" width="64" height="64" fill="#f5e000" data-bind="gpu.temp" data-min="0" data-max="100" data-kind="bar-y color-steps" data-steps="85:#ff3b4a"/>
+  </g>
+  <!-- temperature: Bebas 56, cap 39.2, centred on the chip centre line y=288 -->
+  <text x="94" y="307.6" font-family="Bebas Neue" font-size="56" fill="#fff6b0" data-bind="gpu.temp" data-kind="color-steps" data-steps="85:#ff3b4a">{{gpu.temp}}<tspan font-size="24" fill="#f5e000">°C</tspan></text>
+  <text x="196" y="275" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">LOAD</text>
+  <text x="300" y="275" font-family="Bebas Neue" font-size="20" fill="#fff6b0" text-anchor="end">{{gpu.load}}%</text>
+  <text x="196" y="295" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">CLOCK</text>
+  <text x="300" y="295" font-family="Bebas Neue" font-size="20" fill="#fff6b0" text-anchor="end">{{gpu.clock}} MHZ</text>
+  <text x="196" y="315" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">VRAM</text>
+  <text x="300" y="315" font-family="Bebas Neue" font-size="20" fill="#fff6b0" text-anchor="end">{{gpu.vram_used:gb.1}} GB</text>
+  <path d="M196 322 H300" stroke="#4d4708"/>
+  <text x="20" y="338" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">LOAD HISTORY</text>
+  <text x="300" y="338" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f" text-anchor="end">60 S</text>
+  <rect x="20" y="346" width="280" height="46" fill="#050504"/>
+  <path d="M20 357.5 H300 M20 369 H300 M20 380.5 H300" stroke="#26240a"/>
+  <g transform="translate(20 346)">
+    <polyline points="" fill="none" stroke="#f5e000" stroke-width="1.5" stroke-linejoin="round" data-bind="gpu.load" data-min="0" data-max="100" data-kind="graph" data-w="280" data-h="46"/>
+  </g>
+  <path d="M20 392.5 H300" stroke="#b3a51f"/>
+
+  <!-- ===== bottom tiles: 412..472 ===== -->
+  <path d="M8 412 H146 L156 422 V472 H8 Z" fill="#0e0d06" stroke="#f5e000" stroke-width="1.5"/>
+  <use href="#ram" x="18.67" y="429.76" width="16" height="16" fill="#b3a51f"/>
+  <text x="40" y="442" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">{{ram.used:.1}} GB</text>
+  <text x="144" y="442" font-family="Bebas Neue" font-size="22" fill="#fff6b0" text-anchor="end">{{ram.load}}%</text>
+  <rect x="20" y="449" width="124" height="8" fill="url(#hatchdim)"/>
+  <rect x="20" y="449" width="124" height="8" fill="#f5e000" data-bind="ram.load" data-min="0" data-max="100" data-kind="bar-x"/>
+  <path d="M164 412 H302 L312 422 V472 H164 Z" fill="#0e0d06" stroke="#f5e000" stroke-width="1.5"/>
+  <use href="#fps" x="174.67" y="428.76" width="16" height="16" fill="#b3a51f"/>
+  <text x="196" y="442" font-family="Roboto" font-weight="500" font-size="11" fill="#b3a51f">FPS</text>
+  <text x="300" y="442" font-family="Bebas Neue" font-size="22" fill="#fff6b0" text-anchor="end">{{fps}}</text>
+  <rect x="176" y="449" width="124" height="8" fill="url(#hatchdim)"/>
+  <rect x="176" y="449" width="124" height="8" fill="#f5e000" data-bind="fps" data-min="0" data-max="240" data-kind="bar-x"/>
+</svg>

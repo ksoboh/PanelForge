@@ -1,0 +1,8 @@
+# Tiny theme that exercises every render feature; used to test the app end to end.
+name = "PanelForge test"
+author = "PanelForge"
+width = 320
+height = 480
+refresh_ms = 1000
+history = 60
+fonts = ["fonts/Roboto-Regular.ttf"]   # Roboto, Apache-2.0

@@ -1,0 +1,12 @@
+name = "Moderno Nero"
+author = "PanelForge"
+description = "Black screen, white rings and bars, CPU in red and GPU in green: the owner's AIDA64 layout of 2026-11-26 redrawn as SVG (hardware names with power, temperature rings, load graphs, clocks, fan, RAM, VRAM, two drives). His Segoe UI / Tahoma (system fonts, not redistributable) are replaced by Roboto (Apache 2.0). Original art; the look grew out of the Moderno Collection Nero pack by Philip Freire, no assets from it are used."
+width = 320
+height = 480
+refresh_ms = 1000
+history = 60
+fonts = ["fonts/Roboto-Regular.ttf", "fonts/Roboto-Medium.ttf", "fonts/Roboto-Bold.ttf"]
+
+[animation]
+file = "anim/snow"        # 60 numbered PNGs, full screen: sparse slow snow on black (original art, docs/loops/make_loops.py)
+fps = 6
