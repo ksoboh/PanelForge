@@ -2,3 +2,8 @@
 *.log
 /reference/
 /dist
+
+# skull-spin: third-party model (non-commercial licence) and anything made from its mesh stay local
+/themes/skull-spin/source/model/
+/themes/skull-spin/source/*.blend
+/themes/skull-spin/source/*.stl

@@ -6,6 +6,10 @@ preview shows is what the screen shows, as long as you stay inside these rules.
 
 Working examples: `themes/moderno-nero`, `themes/dash-green`, `themes/hud-yellow`.
 
+Licence: the theme you make belongs to its maker, under any licence they choose. Only pieces
+copied from PanelForge (symbols from `icons/icons.svg`, parts of the bundled themes) stay
+CC BY-NC-SA 4.0 (see `LICENSE-ASSETS.md`). Tell the owner if you used any.
+
 ## 1. Canvas size
 
 Make the SVG exactly the panel's size in the orientation you design for.
