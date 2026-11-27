@@ -71,10 +71,13 @@ Step 'Assemble dist\PanelForge'
 Remove-Item $dist -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $app | Out-Null
 Copy-Item "$root\target\release\panelforge.exe", "$root\branding\panelforge.ico" $app
+# console front: terminals run panelforge.com first (PATHEXT), so CLI commands wait and print
+Copy-Item "$root\target\release\panelforge-console.exe" "$app\panelforge.com"
 & "$root\crates\sensors-lhm\helper\build.ps1" -LhmDir "$nu\bin" -Out "$app\lhm"
 Get-ChildItem "$app\lhm" -Include *.pdb, *.xml -Recurse | Remove-Item
 Copy-Item "$dl\PresentMon.exe" $app
 Copy-Item "$root\themes" $app -Recurse
+Get-ChildItem "$app\themes" -Directory -Recurse -Filter source | Remove-Item -Recurse   # theme build sources (skull-spin's model is non-commercial): never shipped
 Copy-Item "$root\icons" $app -Recurse
 Remove-Item "$app\icons\*.py"   # icon generator: source only
 Copy-Item "$root\LICENSE", "$root\THIRD-PARTY-NOTICES" $app
@@ -108,7 +111,7 @@ if (-not $NoInstaller) {
 Step 'Sizes vs SPEC budgets (download < 15 MB)'
 $mb = { param($b) '{0,6:N2} MB' -f ($b / 1MB) }
 $size = { param($p) (Get-ChildItem $p -Recurse -File | Measure-Object Length -Sum).Sum }
-"panelforge.exe        " + (& $mb (Get-Item "$app\panelforge.exe").Length)
+"panelforge.exe + .com " + (& $mb ((Get-Item "$app\panelforge.exe").Length + (Get-Item "$app\panelforge.com").Length))
 "lhm\                  " + (& $mb (& $size "$app\lhm"))
 "PresentMon.exe        " + (& $mb (Get-Item "$app\PresentMon.exe").Length)
 "themes\ + icons\      " + (& $mb ((& $size "$app\themes") + (& $size "$app\icons")))
