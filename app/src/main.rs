@@ -6,6 +6,7 @@ mod builtin;
 mod display;
 mod power;
 mod system;
+mod record;
 mod tray;
 
 use anyhow::{anyhow, bail, Context, Result};
@@ -24,6 +25,9 @@ USAGE: panelforge [--theme <dir>] [--window] [--once <out.png>]
   --theme <dir>      theme folder (theme.toml + theme.svg); overrides config
   --window           show the theme in a desktop window instead of the USB screen
   --once <out.png>   render one frame with live sensors to a PNG and exit
+  --record <out.gif> render the theme over time into a looping GIF (no screen needed)
+     [--seconds 6]   length; rounded to whole loops of the theme's moving background
+     [--sample-data] fixed realistic values instead of this PC's sensors
   --list-panels      list connected screens and exit
   --detect [--all]   show the screen found and every sensor key, its value and source
                      (--all adds the raw lhm:/hwinfo: keys)
@@ -142,6 +146,9 @@ struct Args {
     theme: Option<String>,
     window: bool,
     once: Option<PathBuf>,
+    record: Option<PathBuf>,
+    seconds: f64,
+    sample: bool,
     list: bool,
     detect: bool,
     all: bool,
@@ -158,6 +165,9 @@ fn parse_args() -> Result<Args> {
         match arg.as_str() {
             "--theme" => a.theme = Some(it.next().context("--theme needs a folder")?),
             "--window" => a.window = true,
+            "--record" => a.record = Some(it.next().context("--record needs an output .gif path")?.into()),
+            "--seconds" => a.seconds = it.next().and_then(|s| s.parse().ok()).filter(|s: &f64| *s > 0.0 && *s <= 120.0).context("--seconds needs a number of seconds (up to 120)")?,
+            "--sample-data" => a.sample = true,
             "--once" => a.once = Some(it.next().context("--once needs an output .png path")?.into()),
             "--list-panels" => a.list = true,
             "--detect" => a.detect = true,
@@ -504,6 +514,22 @@ fn run() -> Result<()> {
     if args.bench {
         return bench_screen(&cfg);
     }
+    if let Some(out) = args.record {
+        let theme_dir = resolve_theme(args.theme.as_deref().unwrap_or(&cfg.theme))?;
+        let mut renderer = Renderer::load(&theme_dir)?;
+        renderer.set_animation(true);
+        let overrides = cfg.overrides();
+        let mut srcs = if args.sample { Vec::new() } else { sources(&cfg, renderer.meta.refresh_ms) };
+        let wanted = wanted_keys(&renderer, &overrides);
+        for s in srcs.iter_mut() {
+            s.set_wanted(&wanted);
+        }
+        let seconds = if args.seconds > 0.0 { args.seconds } else { 6.0 };
+        record::record(&mut renderer, &mut srcs, &overrides, args.sample, seconds, &out)?;
+        println!("wrote {}", out.display());
+        return Ok(());
+    }
+
     if let Some(out) = args.once {
         let theme_dir = resolve_theme(args.theme.as_deref().unwrap_or(&cfg.theme))?;
         let mut renderer = Renderer::load(&theme_dir)?;

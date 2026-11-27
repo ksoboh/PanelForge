@@ -15,6 +15,7 @@ path = "src/console.rs"
 
 [dependencies]
 anyhow.workspace = true
+gif = "0.14"
 panelforge-core.workspace = true
 panelforge-panels = { version = "0.1.0", path = "../crates/panels" }
 panelforge-render = { version = "0.1.0", path = "../crates/render" }
@@ -22,6 +23,7 @@ panelforge-sensors-fps = { version = "0.1.0", path = "../crates/sensors-fps" }
 panelforge-sensors-hwinfo = { version = "0.1.0", path = "../crates/sensors-hwinfo" }
 panelforge-sensors-lhm = { version = "0.1.0", path = "../crates/sensors-lhm" }
 serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
 toml = "1.2.3"
 tray-icon = "0.27.0"
 

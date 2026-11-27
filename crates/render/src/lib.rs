@@ -125,6 +125,11 @@ impl Renderer {
         self.anim_on = on;
     }
 
+    /// Number of frames in the theme's animation (one loop), if it has one.
+    pub fn animation_frames(&self) -> Option<usize> {
+        self.anim.as_ref().map(|a| a.len())
+    }
+
     /// Frames per second the theme asks for, if it has a running animation.
     pub fn animation_fps(&self) -> Option<f64> {
         self.anim.as_ref().filter(|a| self.anim_on && a.len() > 1).map(|a| a.fps)

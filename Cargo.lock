@@ -1275,6 +1275,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "embed-resource",
+ "gif",
  "panelforge-core",
  "panelforge-panels",
  "panelforge-render",
@@ -1282,6 +1283,7 @@ dependencies = [
  "panelforge-sensors-hwinfo",
  "panelforge-sensors-lhm",
  "serde",
+ "serde_json",
  "toml",
  "tray-icon",
  "windows-sys 0.61.2",
