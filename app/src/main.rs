@@ -224,10 +224,12 @@ mod tests {
     #[test]
     fn pick_theme_fits_the_screen() {
         let t = |f: &str, w, h| ThemeInfo { folder: f.into(), label: f.into(), size: Some((w, h)) };
-        let themes = [t("a-wide", 480, 320), t("dash", 320, 480), t("moderno-nero", 320, 480), t("big", 480, 800)];
-        assert_eq!(pick_theme(&themes, Some((320, 480))).as_deref(), Some("moderno-nero"));
+        let themes = [t("a-wide", 480, 320), t("dash", 320, 480), t("moderno-nero", 320, 480), t("moderno-nero-xl", 320, 480), t("big", 480, 800)];
+        assert_eq!(pick_theme(&themes, Some((320, 480))).as_deref(), Some("moderno-nero-xl"));
+        assert_eq!(pick_theme(&themes[..3], Some((320, 480))).as_deref(), Some("moderno-nero")); // no XL: next preferred
+        assert_eq!(pick_theme(&themes[..2], Some((320, 480))).as_deref(), Some("dash")); // none preferred: alphabetical
         assert_eq!(pick_theme(&themes, Some((800, 480))).as_deref(), Some("big")); // landscape screen, portrait theme
-        assert_eq!(pick_theme(&themes, None).as_deref(), Some("moderno-nero")); // window mode
+        assert_eq!(pick_theme(&themes, None).as_deref(), Some("moderno-nero-xl")); // window mode
         assert_eq!(pick_theme(&themes[..1], Some((320, 240))), None);
     }
 
@@ -303,14 +305,20 @@ fn list_themes() -> Vec<ThemeInfo> {
     v
 }
 
-/// First run (no theme in config): a theme that fits the screen, Moderno Nero first when it fits.
+/// First choice on first run, in order, among themes that fit the screen (Khalid's pick:
+/// the readable XL one); with none of these, the alphabetically first theme that fits.
+const PREFERRED_THEMES: &[&str] = &["moderno-nero-xl", "moderno-nero"];
+
+/// First run (no theme in config): a theme that fits the screen.
 fn pick_theme(themes: &[ThemeInfo], screen: Option<(u32, u32)>) -> Option<String> {
     let fits = |t: &&ThemeInfo| match (screen, t.size) {
         (Some((w, h)), Some(s)) => s == (w, h) || s == (h, w),
         (None, _) => true,
         _ => false,
     };
-    themes.iter().filter(fits).min_by_key(|t| (t.folder != "moderno-nero", t.label.clone())).map(|t| t.folder.clone())
+    let rank = |t: &&ThemeInfo| PREFERRED_THEMES.iter().position(|p| *p == t.folder).unwrap_or(usize::MAX);
+    // then a theme in the screen's own orientation over a rotated one, then by name
+    themes.iter().filter(fits).min_by_key(|t| (rank(t), screen.is_some() && t.size != screen, t.label.clone())).map(|t| t.folder.clone())
 }
 
 fn sources(cfg: &Config, refresh_ms: u64) -> Vec<Box<dyn Source>> {
