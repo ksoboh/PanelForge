@@ -266,7 +266,7 @@ function lint(svg) {
   if (svg.querySelector("clipPath use")) warn("<use> inside <clipPath> is not drawn on the device; for fill-level icons use a <mask> (docs: Hardware icons)", true);
   for (const u of svg.querySelectorAll("use")) { const h = (u.getAttribute("href") || u.getAttribute("xlink:href") || ""); if (h.startsWith("#") && !svg.querySelector(h.replace(/([.:])/g, "\$1"))) warn(`<use href="${h}">: no element with that id in this theme; copy the <symbol> from icons/icons.svg into <defs>`, true); }
   for (const f of svg.querySelectorAll("feGaussianBlur")) if (parseFloat(f.getAttribute("stdDeviation")) > 6) warn(`Blur stdDeviation ${f.getAttribute("stdDeviation")} is heavy for a USB screen; keep glows at 6 or less`);
-  for (const t of svg.querySelectorAll("text")) { const fs = parseFloat(getComputedStyle(t).fontSize); if (fs < 11) { warn(`Text "${t.textContent.trim().slice(0, 24)}" is ${fs}px: below 11px is unreadable on a 3.5" screen`); } }
+  for (const t of svg.querySelectorAll("text")) { const fs = parseFloat(getComputedStyle(t).fontSize); if (fs < 14) { warn(`Text "${t.textContent.trim().slice(0, 24)}" is ${fs}px: below 14px can't be read from a desk on a 3.5" screen`); } }
 }
 function usedKeys(svg) {
   const ks = new Set();

@@ -1,0 +1,12 @@
+name = "Moderno Nero XL"
+author = "PanelForge"
+description = "Moderno Nero cut down for reading from a desk on a 3.5 inch screen: CPU and GPU temperature (60 px) in white rings, load (32 px) and RAM / VRAM (28 px) with one bar each, hardware names and the clock. 8 live values, nothing under 16 px. Black, CPU red, GPU green, slow snow behind. Roboto (Apache 2.0). Original art."
+width = 320
+height = 480
+refresh_ms = 1000
+history = 60
+fonts = ["fonts/Roboto-Regular.ttf", "fonts/Roboto-Medium.ttf", "fonts/Roboto-Bold.ttf"]
+
+[animation]
+file = "anim/snow"        # 60 numbered PNGs, full screen: sparse slow snow on black (original art, docs/loops/make_loops.py)
+fps = 6

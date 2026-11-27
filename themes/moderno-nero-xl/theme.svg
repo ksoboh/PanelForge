@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480" font-family="Roboto">
+  <!-- Moderno Nero XL: the Moderno Nero look (black, CPU red, GPU green, white rings, snow) cut to 8 live values and sized
+       to read from a desk on a 3.5" screen: temps 60 px, loads 32 px, RAM/VRAM 28 px, names 20 px, nothing under 16 px.
+       Edges: left x=12, right x=308; ring centre x=83 (outer edge 12..154); right column 170..308. -->
+  <!-- no background rect: the snow (anim/snow/) is the background; with animation off the screen is black -->
+  <!-- header: clock 22 px bold left, day and date 16 px right, one baseline y=30 -->
+  <text x="12" y="30" font-size="22" font-weight="700" fill="#FFFFFF">{{time:%-I:%M %P}}</text>
+  <text x="308" y="30" font-size="16" fill="#D1D1D1" text-anchor="end">{{day:%a}} {{date:%d/%m}}</text>
+  <path d="M12 46.5 H308" stroke="#2A2A2A"/>
+  <!-- ===== CPU ===== -->
+  <text x="12" y="72" font-size="20" font-weight="500" fill="#FF3727">{{cpu.name:short.16}}</text>
+  <text x="308" y="72" font-size="24" font-weight="700" fill="#FF3727" text-anchor="end">CPU</text>
+  <circle cx="83" cy="153.0" r="66" fill="none" stroke="#333333" stroke-width="10"/>
+  <path d="M25.842 186.000 A66 66 0 1 1 140.158 120.000 A66 66 0 1 1 25.842 186.000" pathLength="100" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="butt" data-bind="cpu.temp" data-min="0" data-max="100" data-kind="arc color-steps" data-steps="85:#FF3727"/>
+  <text x="83" y="168.3" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="middle" data-bind="cpu.temp" data-kind="color-steps" data-steps="85:#FF3727">{{cpu.temp}}</text>
+  <text x="83" y="193.0" font-size="16" fill="#D1D1D1" text-anchor="middle">°C</text>
+  <text x="170" y="123.4" font-size="16" font-weight="500" fill="#D1D1D1">LOAD</text>
+  <text x="308" y="123.4" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="end">{{cpu.load}}%</text>
+  <rect x="170" y="131" width="138" height="10" rx="5" fill="#333333"/>
+  <rect x="170" y="131" width="138" height="10" rx="5" fill="#FFFFFF" data-bind="cpu.load" data-min="0" data-max="100" data-kind="bar-x"/>
+  <text x="170" y="186.9" font-size="16" font-weight="500" fill="#D1D1D1">RAM</text>
+  <text x="308" y="186.9" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="end">{{ram.load:.0}}%</text>
+  <rect x="170" y="195" width="138" height="10" rx="5" fill="#333333"/>
+  <rect x="170" y="195" width="138" height="10" rx="5" fill="#FFFFFF" data-bind="ram.load" data-min="0" data-max="100" data-kind="bar-x"/>
+  <path d="M12 259.5 H308" stroke="#2A2A2A"/>
+  <!-- ===== GPU ===== -->
+  <text x="12" y="308" font-size="20" font-weight="500" fill="#75F94D">{{gpu.name:short.16}}</text>
+  <text x="308" y="308" font-size="24" font-weight="700" fill="#75F94D" text-anchor="end">GPU</text>
+  <circle cx="83" cy="389.0" r="66" fill="none" stroke="#333333" stroke-width="10"/>
+  <path d="M25.842 422.000 A66 66 0 1 1 140.158 356.000 A66 66 0 1 1 25.842 422.000" pathLength="100" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="butt" data-bind="gpu.temp" data-min="0" data-max="100" data-kind="arc color-steps" data-steps="85:#FF3727"/>
+  <text x="83" y="404.3" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="middle" data-bind="gpu.temp" data-kind="color-steps" data-steps="85:#FF3727">{{gpu.temp}}</text>
+  <text x="83" y="429.0" font-size="16" fill="#D1D1D1" text-anchor="middle">°C</text>
+  <text x="170" y="359.4" font-size="16" font-weight="500" fill="#D1D1D1">LOAD</text>
+  <text x="308" y="359.4" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="end">{{gpu.load}}%</text>
+  <rect x="170" y="367" width="138" height="10" rx="5" fill="#333333"/>
+  <rect x="170" y="367" width="138" height="10" rx="5" fill="#FFFFFF" data-bind="gpu.load" data-min="0" data-max="100" data-kind="bar-x"/>
+  <text x="170" y="422.9" font-size="16" font-weight="500" fill="#D1D1D1">VRAM</text>
+  <text x="308" y="422.9" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="end">{{gpu.vram_load:.0}}%</text>
+  <rect x="170" y="431" width="138" height="10" rx="5" fill="#333333"/>
+  <rect x="170" y="431" width="138" height="10" rx="5" fill="#FFFFFF" data-bind="gpu.vram_load" data-min="0" data-max="100" data-kind="bar-x"/>
+</svg>

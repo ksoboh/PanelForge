@@ -233,8 +233,15 @@ area = [110, 0, 100, 40]    # x, y, w, h; frames are exactly w x h. Leave out fo
 
 - **Alignment is measured, not eyeballed.** Pick a grid first (outer margin, inner text edges, column x) and write it in an SVG comment. Every left-aligned text in a column uses the same `x`; right-aligned values use `text-anchor="end"` on the same `x`.
 - **Centre numbers by maths.** To centre text vertically on a line `cy`: `y = cy + capHeight * fontSize / 2`. Cap heights: Roboto 0.711, Bebas Neue 0.70, Rubik 0.70 (other fonts: OS/2 `sCapHeight / unitsPerEm`). Horizontally: `text-anchor="middle"` at the box centre.
-- **Size:** at 320 x 480 (about 165 ppi) nothing below 11 px; labels 11-13 px, values 15-22 px, the hero number 30-56 px.
-- **Contrast:** these panels are viewed at an angle. Text at least 4.5:1 on its background; avoid grey darker than #8c8c8c for text on black. Use colour for meaning (red = too hot), not decoration.
+- **Readable from a desk.** A 3.5" screen is about 5 x 7.5 cm and usually sits inside the PC case, 60-100 cm from the owner's eyes. Design for that distance, not for a screenshot on a monitor. Owner feedback on a dense 25-value theme: "very small, can barely see it".
+  - Main numbers (temperatures, loads): **32 px or more**. Hero numbers 48-64 px.
+  - Labels and names: **16 px or more**.
+  - **Nothing below 14 px.** The preview warns about smaller text.
+  - **At most about 8 live values per screen.** Pick the owner's top readings and drop the rest (clocks, RPM, watts, disk read/write) rather than shrinking them.
+  - Strong contrast: white or a bright colour on black for every number. Grey only for labels, and no darker than #c0c0c0.
+  - Reference: `themes/moderno-nero-xl` (8 values, temperatures 60 px, loads 32 px, RAM and VRAM 28 px, labels 16 px).
+  - A dense theme like `moderno-nero` is fine only when the owner asks for density and reads the screen up close.
+- **Contrast:** these panels are viewed at an angle. Text at least 4.5:1 on its background; no grey darker than #c0c0c0 for text on black. Use colour for meaning (red = too hot), not decoration.
 - **Room for the longest value:** test at 0 and 100 (`100%`, `5.50 GHz`, `3000 RPM`) so text never hits another element.
 - Static art stays static; keep live elements small.
 - Glow is fine: `<filter>` with `feGaussianBlur` (stdDeviation 6 or less) merged with the source, on needles, arcs or lit segments. Gradients, `pattern` hatching, `clipPath` and `mask` all work.
@@ -246,7 +253,7 @@ area = [110, 0, 100, 40]    # x, y, w, h; frames are exactly w x h. Leave out fo
 Owners often show a big dashboard (1920 x 1080, a tall strip, a phone wallpaper) and ask for "this, on my screen". Learn the style; never copy the art.
 1. **Name the style in 5 parts:** palette (2-3 colours plus one alert colour), frame shape (rounded cards, angled notches, hatched borders), gauge type (needle dial, ring, LED segments, bars, mini graphs), type (condensed, rounded, mono-numeric) and one signature detail (glow, hatching, chip icons).
 2. **Pick what matters:** the owner's top 4-6 readings (usually CPU and GPU temperature and load, RAM, one extra like FPS or clock). Drop the rest: a 3.5" screen can't hold a 1080p dashboard. Two big hero gauges and a small strip beats twelve tiny ones.
-3. **Scale, don't shrink:** redraw at the target size. Lines stay 1-2 px, text stays at least 11 px, gauges get fewer ticks. If a label no longer fits, remove it rather than going smaller.
+3. **Scale, don't shrink:** redraw at the target size. Lines stay 1-2 px, text stays at least 14 px (labels 16, numbers 32), gauges get fewer ticks. If a label no longer fits, remove it rather than going smaller.
 4. **Rebuild every element as original SVG:** your own icons (chip, card, fan), your own frames and patterns, free fonts with a similar feel. No logos, brand names or game art (no Intel, AMD, NVIDIA, MSI, Cyberpunk, ROG marks).
 5. **Swap fixed text for keys:** model names become `{{cpu.name}}` etc.; anything with no key (monitor model, RAM timings) is dropped.
 6. Check the result next to the reference at the same physical size: same mood at a glance, nothing unreadable.
