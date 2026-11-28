@@ -1,0 +1,13 @@
+Skull Spin theme: licence
+=========================
+
+The rendered frames in anim/skull/ (and docs/screenshots/skull-spin.gif) depict a third-party 3D model:
+"Biggest skull" from MakerWorld (makerworld.com); author and link: TODO. It is used under its non-commercial
+licence, which says:
+
+  "The objects may not be used without permission in any way whatsoever in which you charge money, or collect fees."
+
+So this theme is NOT covered by PanelForge's GPL-3.0 licence. You may use and share it free of charge, but it
+may not be sold or used in anything that charges money or collects fees.
+The model itself is not distributed with PanelForge (source/model/ is git-ignored); source/make_skull.py
+expects you to supply your own copy at source/model/skull-v3.stl.

@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1007" viewBox="0 0 1280 1007" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" role="img" aria-label="PanelForge supported screens drawn to scale">
+<rect width="1280" height="1007" rx="18" fill="#0E0E12"/>
+<text x="48.0" y="58.0" font-size="24" font-weight="700" fill="#F2EEE9" text-anchor="start">Supported screens</text>
+<text x="48.0" y="84.0" font-size="13" font-weight="400" fill="#9A9AA5" text-anchor="start">Drawn to scale (44 px = 1 inch of display), shown landscape. Every screen also works portrait.</text>
+<circle cx="54.0" cy="104" r="6" fill="#3DFF7A"/>
+<text x="66.0" y="108.5" font-size="13" font-weight="400" fill="#F2EEE9" text-anchor="start">tested on hardware</text>
+<circle cx="244.0" cy="104" r="5.5" fill="none" stroke="#9A9AA5" stroke-width="1.5"/>
+<text x="256.0" y="108.5" font-size="13" font-weight="400" fill="#F2EEE9" text-anchor="start">untested, help wanted</text>
+<rect x="48.0" y="136.0" width="526.7" height="210.0" rx="13.0" fill="#1C1C23" stroke="#45454F" stroke-width="1.5"/>
+<rect x="58.0" y="146.0" width="506.7" height="190.0" fill="#08090B"/>
+<circle cx="128.9" cy="241.0" r="50.7" fill="none" stroke="#24262C" stroke-width="11.1"/><circle cx="128.9" cy="241.0" r="50.7" fill="none" stroke="#3DFF7A" stroke-width="11.1" stroke-dasharray="175.1 318.4" transform="rotate(-90 128.9 241.0)"/>
+<rect x="106.1" y="233.9" width="45.6" height="14.2" rx="2.5" fill="#F2EEE9"/>
+<rect x="202.4" y="174.1" width="31.0" height="9.3" rx="2.7" fill="#6A6A75"/>
+<rect x="202.4" y="195.4" width="88.7" height="13.3" rx="6.7" fill="#24262C"/><rect x="202.4" y="195.4" width="69.2" height="13.3" rx="6.7" fill="#3DFF7A"/>
+<rect x="202.4" y="212.1" width="31.0" height="9.3" rx="2.7" fill="#6A6A75"/>
+<rect x="202.4" y="233.4" width="88.7" height="13.3" rx="6.7" fill="#24262C"/><rect x="202.4" y="233.4" width="46.1" height="13.3" rx="6.7" fill="#3DFF7A"/>
+<rect x="202.4" y="250.1" width="31.0" height="9.3" rx="2.7" fill="#6A6A75"/>
+<rect x="202.4" y="271.4" width="88.7" height="13.3" rx="6.7" fill="#24262C"/><rect x="202.4" y="271.4" width="30.2" height="13.3" rx="6.7" fill="#3DFF7A"/>
+<circle cx="382.3" cy="241.0" r="50.7" fill="none" stroke="#24262C" stroke-width="11.1"/><circle cx="382.3" cy="241.0" r="50.7" fill="none" stroke="#FF4D4D" stroke-width="11.1" stroke-dasharray="229.2 318.4" transform="rotate(-90 382.3 241.0)"/>
+<rect x="359.5" y="233.9" width="45.6" height="14.2" rx="2.5" fill="#F2EEE9"/>
+<rect x="455.8" y="174.1" width="31.0" height="9.3" rx="2.7" fill="#6A6A75"/>
+<rect x="455.8" y="195.4" width="88.7" height="13.3" rx="6.7" fill="#24262C"/><rect x="455.8" y="195.4" width="69.2" height="13.3" rx="6.7" fill="#FF4D4D"/>
+<rect x="455.8" y="212.1" width="31.0" height="9.3" rx="2.7" fill="#6A6A75"/>
+<rect x="455.8" y="233.4" width="88.7" height="13.3" rx="6.7" fill="#24262C"/><rect x="455.8" y="233.4" width="46.1" height="13.3" rx="6.7" fill="#3DFF7A"/>
+<rect x="455.8" y="250.1" width="31.0" height="9.3" rx="2.7" fill="#6A6A75"/>
+<rect x="455.8" y="271.4" width="88.7" height="13.3" rx="6.7" fill="#24262C"/><rect x="455.8" y="271.4" width="30.2" height="13.3" rx="6.7" fill="#3DFF7A"/>
+<text x="311.4" y="372.0" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#F2EEE9">12.3"</tspan><tspan fill="#9A9AA5" font-size="12.5">  720 × 1920</tspan></text>
+<text x="311.4" y="391.0" font-size="12" font-weight="400" fill="#C4C4CC" text-anchor="middle">Turing 12.3"</text>
+<rect x="240.8" y="401.0" width="141.2" height="19" rx="9.5" fill="none" stroke="#45454F"/>
+<text x="311.4" y="414.2" font-size="10.5" font-weight="400" fill="#9A9AA5" text-anchor="middle">untested · help wanted</text>
+<rect x="637.7" y="139.5" width="318.5" height="206.6" rx="13.0" fill="#1C1C23" stroke="#45454F" stroke-width="1.5"/>
+<rect x="647.7" y="149.5" width="298.5" height="186.6" fill="#08090B"/>
+<circle cx="727.5" cy="242.7" r="56.0" fill="none" stroke="#24262C" stroke-width="12.3"/><circle cx="727.5" cy="242.7" r="56.0" fill="none" stroke="#FF4D4D" stroke-width="12.3" stroke-dasharray="253.2 351.7" transform="rotate(-90 727.5 242.7)"/>
+<rect x="702.3" y="234.9" width="50.4" height="15.7" rx="2.8" fill="#F2EEE9"/>
+<rect x="808.7" y="177.1" width="39.8" height="9.1" rx="2.6" fill="#6A6A75"/>
+<rect x="808.7" y="198.0" width="113.6" height="13.1" rx="6.5" fill="#24262C"/><rect x="808.7" y="198.0" width="88.6" height="13.1" rx="6.5" fill="#FF4D4D"/>
+<rect x="808.7" y="214.4" width="39.8" height="9.1" rx="2.6" fill="#6A6A75"/>
+<rect x="808.7" y="235.3" width="113.6" height="13.1" rx="6.5" fill="#24262C"/><rect x="808.7" y="235.3" width="59.1" height="13.1" rx="6.5" fill="#3DFF7A"/>
+<rect x="808.7" y="251.7" width="39.8" height="9.1" rx="2.6" fill="#6A6A75"/>
+<rect x="808.7" y="272.6" width="113.6" height="13.1" rx="6.5" fill="#24262C"/><rect x="808.7" y="272.6" width="38.6" height="13.1" rx="6.5" fill="#3DFF7A"/>
+<text x="796.9" y="372.0" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#F2EEE9">8.0"</tspan><tspan fill="#9A9AA5" font-size="12.5">  800 × 1280</tspan></text>
+<text x="796.9" y="391.0" font-size="12" font-weight="400" fill="#C4C4CC" text-anchor="middle">Turing 8.0"</text>
+<rect x="726.3" y="401.0" width="141.2" height="19" rx="9.5" fill="none" stroke="#45454F"/>
+<text x="796.9" y="414.2" font-size="10.5" font-weight="400" fill="#9A9AA5" text-anchor="middle">untested · help wanted</text>
+<rect x="1019.1" y="220.4" width="212.9" height="125.6" rx="8.7" fill="#1C1C23" stroke="#45454F" stroke-width="1.5"/>
+<rect x="1025.9" y="227.1" width="199.4" height="112.2" fill="#08090B"/>
+<circle cx="1075.5" cy="283.2" r="33.7" fill="none" stroke="#24262C" stroke-width="7.4"/><circle cx="1075.5" cy="283.2" r="33.7" fill="none" stroke="#3DFF7A" stroke-width="7.4" stroke-dasharray="84.6 211.4" transform="rotate(-90 1075.5 283.2)"/>
+<rect x="1060.3" y="278.5" width="30.3" height="9.4" rx="1.7" fill="#F2EEE9"/>
+<rect x="1124.3" y="243.7" width="29.8" height="5.5" rx="1.6" fill="#6A6A75"/>
+<rect x="1124.3" y="256.3" width="85.1" height="7.9" rx="3.9" fill="#24262C"/><rect x="1124.3" y="256.3" width="66.3" height="7.9" rx="3.9" fill="#3DFF7A"/>
+<rect x="1124.3" y="266.2" width="29.8" height="5.5" rx="1.6" fill="#6A6A75"/>
+<rect x="1124.3" y="278.7" width="85.1" height="7.9" rx="3.9" fill="#24262C"/><rect x="1124.3" y="278.7" width="44.2" height="7.9" rx="3.9" fill="#3DFF7A"/>
+<rect x="1124.3" y="288.6" width="29.8" height="5.5" rx="1.6" fill="#6A6A75"/>
+<rect x="1124.3" y="301.2" width="85.1" height="7.9" rx="3.9" fill="#24262C"/><rect x="1124.3" y="301.2" width="28.9" height="7.9" rx="3.9" fill="#3DFF7A"/>
+<text x="1125.6" y="372.0" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#F2EEE9">5.2"</tspan><tspan fill="#9A9AA5" font-size="12.5">  720 × 1280</tspan></text>
+<text x="1125.6" y="391.0" font-size="12" font-weight="400" fill="#C4C4CC" text-anchor="middle">Turing 5.2"</text>
+<rect x="1055.0" y="401.0" width="141.2" height="19" rx="9.5" fill="none" stroke="#45454F"/>
+<text x="1125.6" y="414.2" font-size="10.5" font-weight="400" fill="#9A9AA5" text-anchor="middle">untested · help wanted</text>
+<rect x="48.0" y="484.7" width="404.9" height="106.1" rx="7.4" fill="#1C1C23" stroke="#45454F" stroke-width="1.5"/>
+<rect x="53.7" y="490.4" width="393.6" height="94.7" fill="#08090B"/>
+<circle cx="90.4" cy="537.8" r="26.2" fill="none" stroke="#24262C" stroke-width="5.8"/><circle cx="90.4" cy="537.8" r="26.2" fill="none" stroke="#FF4D4D" stroke-width="5.8" stroke-dasharray="136.8 164.9" transform="rotate(-90 90.4 537.8)"/>
+<rect x="78.6" y="534.1" width="23.6" height="7.3" rx="1.3" fill="#F2EEE9"/>
+<rect x="128.5" y="504.4" width="16.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="128.5" y="515.0" width="45.9" height="6.6" rx="3.3" fill="#24262C"/><rect x="128.5" y="515.0" width="35.8" height="6.6" rx="3.3" fill="#FF4D4D"/>
+<rect x="128.5" y="523.4" width="16.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="128.5" y="534.0" width="45.9" height="6.6" rx="3.3" fill="#24262C"/><rect x="128.5" y="534.0" width="23.9" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<rect x="128.5" y="542.3" width="16.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="128.5" y="552.9" width="45.9" height="6.6" rx="3.3" fill="#24262C"/><rect x="128.5" y="552.9" width="15.6" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<circle cx="221.6" cy="537.8" r="26.2" fill="none" stroke="#24262C" stroke-width="5.8"/><circle cx="221.6" cy="537.8" r="26.2" fill="none" stroke="#3DFF7A" stroke-width="5.8" stroke-dasharray="90.7 164.9" transform="rotate(-90 221.6 537.8)"/>
+<rect x="209.8" y="534.1" width="23.6" height="7.3" rx="1.3" fill="#F2EEE9"/>
+<rect x="259.6" y="504.4" width="16.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="259.6" y="515.0" width="45.9" height="6.6" rx="3.3" fill="#24262C"/><rect x="259.6" y="515.0" width="35.8" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<rect x="259.6" y="523.4" width="16.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="259.6" y="534.0" width="45.9" height="6.6" rx="3.3" fill="#24262C"/><rect x="259.6" y="534.0" width="23.9" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<rect x="259.6" y="542.3" width="16.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="259.6" y="552.9" width="45.9" height="6.6" rx="3.3" fill="#24262C"/><rect x="259.6" y="552.9" width="15.6" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<circle cx="352.8" cy="537.8" r="26.2" fill="none" stroke="#24262C" stroke-width="5.8"/><circle cx="352.8" cy="537.8" r="26.2" fill="none" stroke="#FF4D4D" stroke-width="5.8" stroke-dasharray="118.7 164.9" transform="rotate(-90 352.8 537.8)"/>
+<rect x="341.0" y="534.1" width="23.6" height="7.3" rx="1.3" fill="#F2EEE9"/>
+<rect x="390.8" y="504.4" width="16.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="390.8" y="515.0" width="45.9" height="6.6" rx="3.3" fill="#24262C"/><rect x="390.8" y="515.0" width="35.8" height="6.6" rx="3.3" fill="#FF4D4D"/>
+<rect x="390.8" y="523.4" width="16.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="390.8" y="534.0" width="45.9" height="6.6" rx="3.3" fill="#24262C"/><rect x="390.8" y="534.0" width="23.9" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<rect x="390.8" y="542.3" width="16.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="390.8" y="552.9" width="45.9" height="6.6" rx="3.3" fill="#24262C"/><rect x="390.8" y="552.9" width="15.6" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<text x="250.5" y="616.8" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#F2EEE9">9.2"</tspan><tspan fill="#9A9AA5" font-size="12.5">  462 × 1920</tspan></text>
+<text x="250.5" y="635.8" font-size="12" font-weight="400" fill="#C4C4CC" text-anchor="middle">Turing 9.2"</text>
+<rect x="179.9" y="645.8" width="141.2" height="19" rx="9.5" fill="none" stroke="#45454F"/>
+<text x="250.5" y="659.0" font-size="10.5" font-weight="400" fill="#9A9AA5" text-anchor="middle">untested · help wanted</text>
+<rect x="547.9" y="485.6" width="386.9" height="105.2" rx="7.3" fill="#1C1C23" stroke="#45454F" stroke-width="1.5"/>
+<rect x="553.5" y="491.3" width="375.6" height="93.9" fill="#08090B"/>
+<circle cx="596.7" cy="538.2" r="28.2" fill="none" stroke="#24262C" stroke-width="6.2"/><circle cx="596.7" cy="538.2" r="28.2" fill="none" stroke="#3DFF7A" stroke-width="6.2" stroke-dasharray="97.4 177.0" transform="rotate(-90 596.7 538.2)"/>
+<rect x="584.1" y="534.3" width="25.4" height="7.9" rx="1.4" fill="#F2EEE9"/>
+<rect x="637.6" y="505.2" width="31.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="637.6" y="515.7" width="88.7" height="6.6" rx="3.3" fill="#24262C"/><rect x="637.6" y="515.7" width="69.2" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<rect x="637.6" y="523.9" width="31.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="637.6" y="534.5" width="88.7" height="6.6" rx="3.3" fill="#24262C"/><rect x="637.6" y="534.5" width="46.1" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<rect x="637.6" y="542.7" width="31.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="637.6" y="553.2" width="88.7" height="6.6" rx="3.3" fill="#24262C"/><rect x="637.6" y="553.2" width="30.2" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<circle cx="784.5" cy="538.2" r="28.2" fill="none" stroke="#24262C" stroke-width="6.2"/><circle cx="784.5" cy="538.2" r="28.2" fill="none" stroke="#FF4D4D" stroke-width="6.2" stroke-dasharray="127.5 177.0" transform="rotate(-90 784.5 538.2)"/>
+<rect x="771.9" y="534.3" width="25.4" height="7.9" rx="1.4" fill="#F2EEE9"/>
+<rect x="825.4" y="505.2" width="31.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="825.4" y="515.7" width="88.7" height="6.6" rx="3.3" fill="#24262C"/><rect x="825.4" y="515.7" width="69.2" height="6.6" rx="3.3" fill="#FF4D4D"/>
+<rect x="825.4" y="523.9" width="31.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="825.4" y="534.5" width="88.7" height="6.6" rx="3.3" fill="#24262C"/><rect x="825.4" y="534.5" width="46.1" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<rect x="825.4" y="542.7" width="31.1" height="4.6" rx="1.3" fill="#6A6A75"/>
+<rect x="825.4" y="553.2" width="88.7" height="6.6" rx="3.3" fill="#24262C"/><rect x="825.4" y="553.2" width="30.2" height="6.6" rx="3.3" fill="#3DFF7A"/>
+<text x="741.3" y="616.8" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#F2EEE9">8.8"</tspan><tspan fill="#9A9AA5" font-size="12.5">  480 × 1920</tspan></text>
+<text x="741.3" y="635.8" font-size="12" font-weight="400" fill="#C4C4CC" text-anchor="middle">Turing 8.8" (rev C, USB v1.x)</text>
+<rect x="670.7" y="645.8" width="141.2" height="19" rx="9.5" fill="none" stroke="#45454F"/>
+<text x="741.3" y="659.0" font-size="10.5" font-weight="400" fill="#9A9AA5" text-anchor="middle">untested · help wanted</text>
+<rect x="1029.8" y="464.0" width="202.2" height="126.8" rx="8.8" fill="#1C1C23" stroke="#45454F" stroke-width="1.5"/>
+<rect x="1036.6" y="470.8" width="188.6" height="113.2" fill="#08090B"/>
+<circle cx="1085.6" cy="527.4" r="34.0" fill="none" stroke="#24262C" stroke-width="7.5"/><circle cx="1085.6" cy="527.4" r="34.0" fill="none" stroke="#FF4D4D" stroke-width="7.5" stroke-dasharray="153.6 213.4" transform="rotate(-90 1085.6 527.4)"/>
+<rect x="1070.3" y="522.7" width="30.6" height="9.5" rx="1.7" fill="#F2EEE9"/>
+<rect x="1134.8" y="487.6" width="26.3" height="5.5" rx="1.6" fill="#6A6A75"/>
+<rect x="1134.8" y="500.2" width="75.3" height="7.9" rx="4.0" fill="#24262C"/><rect x="1134.8" y="500.2" width="58.7" height="7.9" rx="4.0" fill="#FF4D4D"/>
+<rect x="1134.8" y="510.2" width="26.3" height="5.5" rx="1.6" fill="#6A6A75"/>
+<rect x="1134.8" y="522.9" width="75.3" height="7.9" rx="4.0" fill="#24262C"/><rect x="1134.8" y="522.9" width="39.1" height="7.9" rx="4.0" fill="#3DFF7A"/>
+<rect x="1134.8" y="532.8" width="26.3" height="5.5" rx="1.6" fill="#6A6A75"/>
+<rect x="1134.8" y="545.5" width="75.3" height="7.9" rx="4.0" fill="#24262C"/><rect x="1134.8" y="545.5" width="25.6" height="7.9" rx="4.0" fill="#3DFF7A"/>
+<text x="1130.9" y="616.8" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#F2EEE9">5"</tspan><tspan fill="#9A9AA5" font-size="12.5">  480 × 800</tspan></text>
+<text x="1130.9" y="635.8" font-size="12" font-weight="400" fill="#C4C4CC" text-anchor="middle">Turing 5" (rev C), UsbPCMonitor 5"</text>
+<rect x="1060.3" y="645.8" width="141.2" height="19" rx="9.5" fill="none" stroke="#45454F"/>
+<text x="1130.9" y="659.0" font-size="10.5" font-weight="400" fill="#9A9AA5" text-anchor="middle">untested · help wanted</text>
+<rect x="48.0" y="775.1" width="199.7" height="71.7" rx="5.0" fill="#1C1C23" stroke="#45454F" stroke-width="1.5"/>
+<rect x="51.8" y="778.9" width="192.0" height="64.0" fill="#08090B"/>
+<circle cx="78.7" cy="810.9" r="19.2" fill="none" stroke="#24262C" stroke-width="4.2"/><circle cx="78.7" cy="810.9" r="19.2" fill="none" stroke="#3DFF7A" stroke-width="4.2" stroke-dasharray="48.3 120.6" transform="rotate(-90 78.7 810.9)"/>
+<rect x="70.1" y="808.3" width="17.3" height="5.4" rx="1.0" fill="#F2EEE9"/>
+<rect x="106.6" y="788.4" width="11.8" height="3.1" rx="0.9" fill="#6A6A75"/>
+<rect x="106.6" y="795.6" width="33.6" height="4.5" rx="2.2" fill="#24262C"/><rect x="106.6" y="795.6" width="26.2" height="4.5" rx="2.2" fill="#3DFF7A"/>
+<rect x="106.6" y="801.2" width="11.8" height="3.1" rx="0.9" fill="#6A6A75"/>
+<rect x="106.6" y="808.4" width="33.6" height="4.5" rx="2.2" fill="#24262C"/><rect x="106.6" y="808.4" width="17.5" height="4.5" rx="2.2" fill="#3DFF7A"/>
+<rect x="106.6" y="814.0" width="11.8" height="3.1" rx="0.9" fill="#6A6A75"/>
+<rect x="106.6" y="821.2" width="33.6" height="4.5" rx="2.2" fill="#24262C"/><rect x="106.6" y="821.2" width="11.4" height="4.5" rx="2.2" fill="#3DFF7A"/>
+<circle cx="174.7" cy="810.9" r="19.2" fill="none" stroke="#24262C" stroke-width="4.2"/><circle cx="174.7" cy="810.9" r="19.2" fill="none" stroke="#FF4D4D" stroke-width="4.2" stroke-dasharray="100.1 120.6" transform="rotate(-90 174.7 810.9)"/>
+<rect x="166.1" y="808.3" width="17.3" height="5.4" rx="1.0" fill="#F2EEE9"/>
+<rect x="202.6" y="788.4" width="11.8" height="3.1" rx="0.9" fill="#6A6A75"/>
+<rect x="202.6" y="795.6" width="33.6" height="4.5" rx="2.2" fill="#24262C"/><rect x="202.6" y="795.6" width="26.2" height="4.5" rx="2.2" fill="#FF4D4D"/>
+<rect x="202.6" y="801.2" width="11.8" height="3.1" rx="0.9" fill="#6A6A75"/>
+<rect x="202.6" y="808.4" width="33.6" height="4.5" rx="2.2" fill="#24262C"/><rect x="202.6" y="808.4" width="17.5" height="4.5" rx="2.2" fill="#3DFF7A"/>
+<rect x="202.6" y="814.0" width="11.8" height="3.1" rx="0.9" fill="#6A6A75"/>
+<rect x="202.6" y="821.2" width="33.6" height="4.5" rx="2.2" fill="#24262C"/><rect x="202.6" y="821.2" width="11.4" height="4.5" rx="2.2" fill="#3DFF7A"/>
+<text x="147.8" y="872.8" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#F2EEE9">4.6"</tspan><tspan fill="#9A9AA5" font-size="12.5">  320 × 960</tspan></text>
+<text x="147.8" y="891.8" font-size="12" font-weight="400" fill="#C4C4CC" text-anchor="middle">Turing 4.6"</text>
+<rect x="77.2" y="901.8" width="141.2" height="19" rx="9.5" fill="none" stroke="#45454F"/>
+<text x="147.8" y="915.0" font-size="10.5" font-weight="400" fill="#9A9AA5" text-anchor="middle">untested · help wanted</text>
+<rect x="349.6" y="751.1" width="138.4" height="95.7" rx="6.7" fill="#1C1C23" stroke="#3DFF7A" stroke-width="1.5"/>
+<rect x="354.7" y="756.2" width="128.1" height="85.4" fill="#08090B"/>
+<circle cx="390.6" cy="798.9" r="25.6" fill="none" stroke="#24262C" stroke-width="5.6"/><circle cx="390.6" cy="798.9" r="25.6" fill="none" stroke="#FF4D4D" stroke-width="5.6" stroke-dasharray="133.6 161.0" transform="rotate(-90 390.6 798.9)"/>
+<rect x="379.0" y="795.4" width="23.1" height="7.2" rx="1.3" fill="#F2EEE9"/>
+<rect x="427.7" y="768.9" width="15.7" height="4.2" rx="1.2" fill="#6A6A75"/>
+<rect x="427.7" y="778.4" width="44.8" height="6.0" rx="3.0" fill="#24262C"/><rect x="427.7" y="778.4" width="35.0" height="6.0" rx="3.0" fill="#FF4D4D"/>
+<rect x="427.7" y="786.0" width="15.7" height="4.2" rx="1.2" fill="#6A6A75"/>
+<rect x="427.7" y="795.5" width="44.8" height="6.0" rx="3.0" fill="#24262C"/><rect x="427.7" y="795.5" width="23.3" height="6.0" rx="3.0" fill="#3DFF7A"/>
+<rect x="427.7" y="803.0" width="15.7" height="4.2" rx="1.2" fill="#6A6A75"/>
+<rect x="427.7" y="812.6" width="44.8" height="6.0" rx="3.0" fill="#24262C"/><rect x="427.7" y="812.6" width="15.2" height="6.0" rx="3.0" fill="#3DFF7A"/>
+<text x="418.8" y="872.8" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#F2EEE9">3.5"</tspan><tspan fill="#9A9AA5" font-size="12.5">  320 × 480</tspan></text>
+<text x="418.8" y="891.8" font-size="12" font-weight="400" fill="#C4C4CC" text-anchor="middle">Turing 3.5" rev A</text>
+<rect x="350.4" y="901.8" width="136.8" height="19" rx="9.5" fill="#3DFF7A"/>
+<text x="418.8" y="915.0" font-size="10" font-weight="700" fill="#0E0E12" text-anchor="middle" letter-spacing="0.6">TESTED ON HARDWARE</text>
+<text x="418.8" y="938.8" font-size="11" font-weight="400" fill="#6A6A75" text-anchor="middle">Same size, untested:</text>
+<text x="418.8" y="952.8" font-size="11" font-weight="400" fill="#6A6A75" text-anchor="middle">XuanFang rev B, Kipye rev D,</text>
+<text x="418.8" y="966.8" font-size="11" font-weight="400" fill="#6A6A75" text-anchor="middle">WeAct FS 3.5"</text>
+<circle cx="674.8" cy="777.8" r="69.0" fill="#1C1C23" stroke="#45454F" stroke-width="1.5"/>
+<circle cx="674.8" cy="777.8" r="61.6" fill="#08090B"/>
+<circle cx="674.8" cy="777.8" r="48.0" fill="none" stroke="#24262C" stroke-width="7.4"/><circle cx="674.8" cy="777.8" r="48.0" fill="none" stroke="#3DFF7A" stroke-width="7.4" stroke-dasharray="205.3 301.9" transform="rotate(-90 674.8 777.8)"/>
+<rect x="655.1" y="767.9" width="39.4" height="12.3" rx="2.5" fill="#F2EEE9"/>
+<rect x="662.5" y="787.6" width="24.6" height="4.9" rx="2.5" fill="#3DFF7A"/>
+<text x="674.8" y="872.8" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#F2EEE9">2.8" round</tspan><tspan fill="#9A9AA5" font-size="12.5">  480 × 480</tspan></text>
+<text x="674.8" y="891.8" font-size="12" font-weight="400" fill="#C4C4CC" text-anchor="middle">Turing 2.8" round</text>
+<rect x="604.2" y="901.8" width="141.2" height="19" rx="9.5" fill="none" stroke="#45454F"/>
+<text x="674.8" y="915.0" font-size="10.5" font-weight="400" fill="#9A9AA5" text-anchor="middle">untested · help wanted</text>
+<circle cx="910.9" cy="795.0" r="51.7" fill="#1C1C23" stroke="#45454F" stroke-width="1.5"/>
+<circle cx="910.9" cy="795.0" r="46.2" fill="#08090B"/>
+<circle cx="910.9" cy="795.0" r="36.0" fill="none" stroke="#24262C" stroke-width="5.5"/><circle cx="910.9" cy="795.0" r="36.0" fill="none" stroke="#3DFF7A" stroke-width="5.5" stroke-dasharray="154.0 226.4" transform="rotate(-90 910.9 795.0)"/>
+<rect x="896.1" y="787.6" width="29.6" height="9.2" rx="1.8" fill="#F2EEE9"/>
+<rect x="901.7" y="802.4" width="18.5" height="3.7" rx="1.8" fill="#3DFF7A"/>
+<text x="910.9" y="872.8" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#F2EEE9">2.1" round</tspan><tspan fill="#9A9AA5" font-size="12.5">  480 × 480</tspan></text>
+<text x="910.9" y="891.8" font-size="12" font-weight="400" fill="#C4C4CC" text-anchor="middle">Turing 2.1" round</text>
+<rect x="840.3" y="901.8" width="141.2" height="19" rx="9.5" fill="none" stroke="#45454F"/>
+<text x="910.9" y="915.0" font-size="10.5" font-weight="400" fill="#9A9AA5" text-anchor="middle">untested · help wanted</text>
+<rect x="1125.1" y="821.9" width="43.8" height="24.9" rx="3.9" fill="#1C1C23" stroke="#45454F" stroke-width="1.5"/>
+<rect x="1128.1" y="824.9" width="37.8" height="18.9" fill="#08090B"/>
+<rect x="1131.9" y="828.7" width="15.1" height="4.7" fill="#F2EEE9"/>
+<rect x="1131.9" y="836.6" width="30.2" height="3.4" rx="1.7" fill="#24262C"/><rect x="1131.9" y="836.6" width="18.1" height="3.4" rx="1.7" fill="#3DFF7A"/>
+<text x="1147.0" y="872.8" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#F2EEE9">0.96"</tspan><tspan fill="#9A9AA5" font-size="12.5">  80 × 160</tspan></text>
+<text x="1147.0" y="891.8" font-size="12" font-weight="400" fill="#C4C4CC" text-anchor="middle">WeAct FS 0.96"</text>
+<rect x="1076.4" y="901.8" width="141.2" height="19" rx="9.5" fill="none" stroke="#45454F"/>
+<text x="1147.0" y="915.0" font-size="10.5" font-weight="400" fill="#9A9AA5" text-anchor="middle">untested · help wanted</text>
+</svg>

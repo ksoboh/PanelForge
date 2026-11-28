@@ -1,0 +1,14 @@
+Skull Spin: source model
+========================
+
+Skull model: MakerWorld (makerworld.com), model 'Biggest skull'; author and link: TODO.
+Licence (non-commercial): "The objects may not be used without permission in any way whatsoever in which you
+charge money, or collect fees."
+The model is NOT distributed with PanelForge: source/model/ is git-ignored. See ../LICENSE.txt for the frames.
+
+Local files (git-ignored):
+  model/skull-v3.stl   the print model as downloaded: a Voronoi lattice skull (binary STL, 988,546 triangles,
+                       49.4 MB), from Biggest_skull(3)_!!! (1)_stls.zip, Windows download record HostUrl=https://makerworld.com/
+  model/skull.blend    the render scene (holds the model mesh)
+
+Rebuild: put skull-v3.stl in model/, then  blender -b --factory-startup -P make_skull.py
