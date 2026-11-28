@@ -60,12 +60,12 @@ Fonts inside the example themes (themes\<name>\fonts\, each with its licence fil
   Bebas Neue        SIL Open Font License 1.1
 
 ------------------------------------------------------------------------------
-Skull Spin theme (themes\skull-spin\)                     EXCEPTION: NOT GPL
-  The animation frames are rendered from a third-party model, "Biggest skull" on
-  MakerWorld (author and link: TODO), used under that model's licence, which forbids any
-  use that charges money or collects fees. The frames are free to use and share,
-  non-commercial only, and are not covered by PanelForge's GPL licence. The model
-  itself is not distributed. Details: themes\skull-spin\LICENSE.txt
+Skull Stare Red theme (themes\skull-stare-red\)                EXCEPTION: NOT GPL
+  The skull image and animation frames are rendered from a third-party model, "Biggest
+  skull" on MakerWorld (author and link: TODO), used under that model's licence, which
+  forbids any use that charges money or collects fees. They are free to use and share,
+  non-commercial only, and are not covered by PanelForge's GPL licence. The model itself
+  is not distributed. Details: themes\skull-stare-red\LICENSE.txt
 
 ------------------------------------------------------------------------------
 Screen protocols

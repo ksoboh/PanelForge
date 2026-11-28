@@ -34,8 +34,8 @@ The plain words are a summary; the legal text is what counts.
 
 - **Fonts** inside `themes/<name>/fonts/` keep their own free licences (SIL Open Font License 1.1 or
   Apache 2.0); the licence text sits next to each font.
-- **`themes/skull-spin/`** is rendered from a third-party model under stricter non-commercial
-  terms. See [`themes/skull-spin/LICENSE.txt`](themes/skull-spin/LICENSE.txt).
+- **`themes/skull-stare-red/`** is rendered from a third-party model under stricter non-commercial
+  terms. See [`themes/skull-stare-red/LICENSE.txt`](themes/skull-stare-red/LICENSE.txt).
 - **Icons built into the programs.** The logo icon compiled into `panelforge.exe`,
   `panelforge.com`, `PanelForgeLhm.exe` and the setup is also available under the GPL as part of
   those programs, so the programs stay fully GPL. The name and logo rules in

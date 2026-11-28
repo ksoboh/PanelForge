@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img alt="The Skull Spin theme on a 3.5 inch screen: a glossy lattice skull slowly turning its head side to side" src="docs/screenshots/skull-spin.gif" width="320">
+  <img alt="The Skull Stare Red theme on a 3.5 inch screen: a grey lattice skull staring at you, its eyes glowing and pulsing red" src="docs/screenshots/skull-stare-red.gif" width="320">
 </p>
 
 <p align="center">
@@ -44,12 +44,12 @@
     <td align="center"><img src="docs/screenshots/moderno-nero.gif" width="160" alt="Moderno Nero theme"><br><b>Moderno Nero</b><br><sub>everything at a glance, snow</sub></td>
     <td align="center"><img src="docs/screenshots/dash-green.gif" width="160" alt="Dash Green theme"><br><b>Dash Green</b><br><sub>car-dash gauges, glow pulse</sub></td>
     <td align="center"><img src="docs/screenshots/hud-yellow.gif" width="160" alt="HUD Yellow theme"><br><b>HUD Yellow</b><br><sub>angled HUD panels, spinning gem</sub></td>
-    <td align="center"><img src="docs/screenshots/skull-spin.gif" width="160" alt="Skull Spin theme"><br><b>Skull Spin</b><br><sub>a lattice skull turning its head<br>(non-commercial, not GPL: <a href="themes/skull-spin/LICENSE.txt">licence</a>)</sub></td>
+    <td align="center"><img src="docs/screenshots/skull-stare-red.gif" width="160" alt="Skull Stare Red theme"><br><b>Skull Stare Red</b><br><sub>a lattice skull with pulsing red eyes<br>(non-commercial, not GPL: <a href="themes/skull-stare-red/LICENSE.txt">licence</a>)</sub></td>
   </tr>
 </table>
 
-**Slow retro moving backgrounds**, on purpose: a soft glow, falling snow, a turning gem, a turning
-skull. They run at a few frames per second so the stats always stay live, even over a slow USB
+**Slow retro moving backgrounds**, on purpose: a soft glow, falling snow, a turning gem, a skull's
+glowing eyes. They run at a few frames per second so the stats always stay live, even over a slow USB
 link. Turn them off in `config.toml` (`animation = false`) and the theme still looks right.
 
 ## Made for AI: describe it, get a theme
@@ -193,7 +193,7 @@ Pushing a `v*` tag builds the same on GitHub Actions and attaches the files to a
 - [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (MPL-2.0): the sensor library inside PanelForge.
 - [PresentMon](https://github.com/GameTechDev/PresentMon) by Intel (MIT): the FPS counter.
 - [PawnIO](https://pawnio.eu/) by namazso (GPL-2.0-or-later): the hardware access driver.
-- Skull Spin: rendered from the "Biggest skull" model on MakerWorld (author and link: TODO), used under its licence. The theme's frames are free to use and share but **non-commercial and not GPL**; the model itself isn't included. See [`themes/skull-spin/LICENSE.txt`](themes/skull-spin/LICENSE.txt).
+- Skull Stare Red: rendered from the "Biggest skull" model on MakerWorld (author and link: TODO), used under its licence. The theme's frames are free to use and share but **non-commercial and not GPL**; the model itself isn't included. See [`themes/skull-stare-red/LICENSE.txt`](themes/skull-stare-red/LICENSE.txt).
 
 Full list in [`THIRD-PARTY-NOTICES`](THIRD-PARTY-NOTICES).
 
@@ -201,5 +201,5 @@ Full list in [`THIRD-PARTY-NOTICES`](THIRD-PARTY-NOTICES).
 
 PanelForge is free. The **code** is [GPL-3.0-or-later](LICENSE); the **themes, icons and logo**
 are [CC BY-NC-SA 4.0](LICENSE-ASSETS.md), so they may not be sold. Fonts keep their own free
-licences, and Skull Spin has its own [non-commercial terms](themes/skull-spin/LICENSE.txt).
+licences, and Skull Stare Red has its own [non-commercial terms](themes/skull-stare-red/LICENSE.txt).
 The name and logo: [`TRADEMARK.md`](TRADEMARK.md).

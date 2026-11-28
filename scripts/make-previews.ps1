@@ -1,6 +1,6 @@
 # Regenerates the README theme previews: one GIF per theme folder in themes\, recorded with
 # sample data (same values every run, no hardware needed) into docs\screenshots\<theme>.gif.
-# Usage:  powershell -ExecutionPolicy Bypass -File scripts\make-previews.ps1 [-Seconds 5] [-Theme skull-spin]
+# Usage:  powershell -ExecutionPolicy Bypass -File scripts\make-previews.ps1 [-Seconds 5] [-Theme skull-stare-red]
 param(
   [int]$Seconds = 5,          # short loop keeps each GIF small; the backgrounds loop every few seconds anyway
   [string]$Theme = '',        # only this theme (folder name); default all

@@ -3,7 +3,7 @@
 /reference/
 /dist
 
-# skull-spin: third-party model (non-commercial licence) and anything made from its mesh stay local
-/themes/skull-spin/source/model/
-/themes/skull-spin/source/*.blend
-/themes/skull-spin/source/*.stl
+# skull-stare-red: third-party model (non-commercial licence) and anything made from its mesh stay local
+/themes/skull-stare-red/source/model/
+/themes/skull-stare-red/source/*.blend
+/themes/skull-stare-red/source/*.stl

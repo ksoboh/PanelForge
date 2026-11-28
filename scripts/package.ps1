@@ -77,7 +77,7 @@ Copy-Item "$root\target\release\panelforge-console.exe" "$app\panelforge.com"
 Get-ChildItem "$app\lhm" -Include *.pdb, *.xml -Recurse | Remove-Item
 Copy-Item "$dl\PresentMon.exe" $app
 Copy-Item "$root\themes" $app -Recurse
-Get-ChildItem "$app\themes" -Directory -Recurse -Filter source | Remove-Item -Recurse   # theme build sources (skull-spin's model is non-commercial): never shipped
+Get-ChildItem "$app\themes" -Directory -Recurse -Filter source | Remove-Item -Recurse   # theme build sources (skull-stare-red's model is non-commercial): never shipped
 Copy-Item "$root\icons" $app -Recurse
 Remove-Item "$app\icons\*.py"   # icon generator: source only
 Copy-Item "$root\LICENSE", "$root\LICENSE-ASSETS.md", "$root\TRADEMARK.md", "$root\THIRD-PARTY-NOTICES" $app

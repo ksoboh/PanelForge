@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480">
+  <!-- Skull Stare Red: pure eye candy, no stats. images/skull.png is the still skull (full screen, chin to crown), see-through
+       over the eye strip x 32..288, y 144..288, where the moving background (anim/eyes) shows. Both come from
+       source/make_skull.py and depict a third-party model: see LICENSE.txt. -->
+  <image href="images/skull.png" x="0" y="0" width="320" height="480"/>
+</svg>

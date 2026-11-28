@@ -1,0 +1,15 @@
+name = "Skull Stare Red"
+author = "PanelForge"
+description = "Pure eye candy, no PC stats: a grey Voronoi lattice skull fills the screen and stares at you while its glowing eyes shift from dark red to light red and back. Rendered in Blender (skull-stare-red/source/make_skull.py)."
+# Skull model: MakerWorld (makerworld.com), model 'Biggest skull'; author and link: TODO.
+# Non-commercial: this theme is NOT covered by PanelForge's GPL and may not be sold or used in anything that
+# charges money or collects fees (LICENSE.txt). The model itself is not in the repo.
+width = 320
+height = 480
+refresh_ms = 1000
+fonts = []
+
+[animation]
+file = "anim/eyes"        # 24 numbered PNGs, 256x144, only the eyes: eye colour dark red -> light red, 0.5 - 0.5 cos(2 pi n / 24)
+fps = 4                   # at most 115 of 144 16 px tiles change: about 0.23 s a frame on a Turing 3.5" rev A
+area = [32, 144, 256, 144]
