@@ -93,7 +93,8 @@ impl Renderer {
                 db.set_fantasy_family(&fam);
                 opt.font_family = fam;
             }
-            None => eprintln!("theme {}: no fonts listed in theme.toml, text will not render", meta.name),
+            None if src.contains("<text") => eprintln!("theme {}: no fonts listed in theme.toml, text will not render", meta.name),
+            None => {}
         }
         opt.fontdb = Arc::new(db);
         let mut template = Template::parse(keep_tspan_spaces(with_arc_ids(src)?)?)?;
