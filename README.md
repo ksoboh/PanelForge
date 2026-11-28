@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="https://github.com/ksoboh/PanelForge/releases/latest"><b>Download PanelForge-Setup.exe</b></a>
-  &nbsp;·&nbsp; one click, about 8 MB, nothing else to install
+  &nbsp;·&nbsp; one click, about 11 MB, nothing else to install
 </p>
 
 ## Why PanelForge
@@ -33,7 +33,7 @@
 - **Finds everything itself.** Your screen, its size, the right CPU, GPU, disk and network sensors, and a theme that fits.
 - **FPS in games**, plus temperatures, loads, clocks, fans, power, VRAM, disks and network.
 - **Screen off** when Windows locks, the monitors sleep or the PC sleeps; back on by itself.
-- **Tiny.** About 8 MB to download, about 20 MB of RAM in Task Manager, under 1 % CPU.
+- **Tiny.** About 11 MB to download, about 20 MB of RAM in Task Manager, under 1 % CPU.
 - **Made for AI.** Themes are plain SVG, so any AI can make you a new one in a minute.
 
 ## Themes
