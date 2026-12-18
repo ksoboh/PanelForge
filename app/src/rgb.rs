@@ -85,7 +85,10 @@ fn run(profile: &str) {
     if QUEUE.lock().unwrap().push(profile.to_string()) {
         let exe = exe.clone();
         std::thread::spawn(move || {
-            while let Some(p) = QUEUE.lock().unwrap().pop() {
+            loop {
+                // own statement: a `while let` would hold the lock while OpenRGB runs
+                let next = QUEUE.lock().unwrap().pop();
+                let Some(p) = next else { break };
                 let t = Instant::now();
                 match run_openrgb(&exe, &p) {
                     Ok(()) => eprintln!("rgb: '{p}' applied ({:.1} s)", t.elapsed().as_secs_f64()),
