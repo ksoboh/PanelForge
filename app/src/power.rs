@@ -91,6 +91,7 @@ unsafe extern "system" fn wndproc(hwnd: windows_sys::Win32::Foundation::HWND, ms
                         }
                     }
                 }
+                // "Lights off with screen" (rgb.rs) is fire and forget: OpenRGB needs ~2.6 s, more than this 1.5 s
                 PBT_APMSUSPEND if auto(&AUTO_SLEEP) => send_and_wait(Cmd::Off(Reason::Sleep, true), Duration::from_millis(1500)),
                 PBT_APMRESUMEAUTOMATIC | PBT_APMRESUMESUSPEND => send(Cmd::Off(Reason::Sleep, false)),
                 _ => {}

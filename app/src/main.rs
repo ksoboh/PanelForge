@@ -7,6 +7,7 @@ mod display;
 mod power;
 mod system;
 mod record;
+mod rgb;
 mod tray;
 
 use anyhow::{anyhow, bail, Context, Result};
@@ -61,6 +62,15 @@ animation = true
 off_when_locked = true
 off_when_monitors_sleep = true
 off_when_pc_sleeps = true
+# case RGB through OpenRGB's saved profiles (%APPDATA%\OpenRGB\*.orp); OpenRGB needn't be running.
+# rgb_profile: applied at start ("" = leave the lights alone); rgb_off_profile: while the screen is off
+rgb_profile = ""
+rgb_off_profile = "2 Black"
+rgb_off_with_screen = false
+# use the theme's own rgb_profile (theme.toml) when it has one
+rgb_use_theme = false
+# OpenRGB.exe, if it isn't in C:\Program Files\OpenRGB
+openrgb_path = ""
 
 [sources]
 lhm = true
@@ -87,6 +97,11 @@ struct Config {
     off_when_locked: bool,
     off_when_monitors_sleep: bool,
     off_when_pc_sleeps: bool,
+    rgb_profile: String,
+    rgb_off_profile: String,
+    rgb_off_with_screen: bool,
+    rgb_use_theme: bool,
+    openrgb_path: String,
     /// canonical key -> raw key; dotted TOML keys arrive as nested tables
     sensors: toml::Table,
 }
@@ -104,6 +119,11 @@ impl Default for Config {
             off_when_locked: true,
             off_when_monitors_sleep: true,
             off_when_pc_sleeps: true,
+            rgb_profile: String::new(),
+            rgb_off_profile: "2 Black".into(),
+            rgb_off_with_screen: false,
+            rgb_use_theme: false,
+            openrgb_path: String::new(),
             sensors: toml::Table::new(),
         }
     }
@@ -252,6 +272,12 @@ mod tests {
         assert_eq!(t, "# hi\ntheme = \"hud-yellow\"\nbrightness = 100\n# brightness = 1\n\nanimation = false\n[sources]\nbrightness = 7\n");
         let cfg: Config = toml::from_str(&t).unwrap();
         assert_eq!((cfg.brightness, cfg.theme.as_str(), cfg.animation), (100, "hud-yellow", false));
+    }
+
+    #[test]
+    fn default_config_parses() {
+        let cfg: Config = toml::from_str(DEFAULT_CONFIG).unwrap();
+        assert_eq!((cfg.rgb_profile.as_str(), cfg.rgb_off_profile.as_str(), cfg.rgb_off_with_screen, cfg.rgb_use_theme), ("", "2 Black", false, false));
     }
 }
 
@@ -551,6 +577,8 @@ fn run() -> Result<()> {
     if !system::single_instance() {
         bail!("PanelForge is already running (see its tray icon)");
     }
+    rgb::init(&cfg.openrgb_path);
+    rgb::OFF_WITH_SCREEN.store(cfg.rgb_off_with_screen, std::sync::atomic::Ordering::SeqCst);
     let status = Arc::new(Mutex::new("starting".to_string()));
     let (tx, rx) = mpsc::channel();
     let main_thread = system::current_thread_id();
@@ -568,7 +596,7 @@ fn run() -> Result<()> {
     power::AUTO_MONITORS.store(cfg.off_when_monitors_sleep, SeqCst);
     power::AUTO_SLEEP.store(cfg.off_when_pc_sleeps, SeqCst);
     power::start(tx.clone());
-    let r = tray::run(tx.clone(), &status, &current, cfg.brightness, cfg.animation);
+    let r = tray::run(tx.clone(), &status, &current, cfg.brightness, cfg.animation, &cfg.rgb_profile, cfg.rgb_use_theme);
     let _ = tx.send(display::Cmd::Quit);
     let _ = worker.join(); // drops sources: stops the LHM helper and PresentMon
     r

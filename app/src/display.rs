@@ -99,6 +99,11 @@ pub fn run(window: bool, mut theme_override: Option<String>, rx: Receiver<Cmd>, 
                 }
             }
         };
+        // case RGB: the theme's profile if wanted and set, else the default ("" = leave the lights alone)
+        let rgb = renderer.meta.rgb_profile.as_deref().filter(|_| cfg.rgb_use_theme).unwrap_or(&cfg.rgb_profile);
+        if !rgb.is_empty() {
+            crate::rgb::set(rgb, false);
+        }
         let overrides = cfg.overrides();
         let wanted = wanted_keys(&renderer, &overrides);
         let mut srcs = sources(&cfg, renderer.meta.refresh_ms);
@@ -154,7 +159,9 @@ pub fn run(window: bool, mut theme_override: Option<String>, rx: Receiver<Cmd>, 
                         for s in srcs.iter_mut() {
                             s.set_wanted(&none);
                         }
+                        crate::rgb::screen_off(true, &cfg.rgb_off_profile);
                     } else if was != 0 && off == 0 {
+                        crate::rgb::screen_off(false, &cfg.rgb_off_profile);
                         for s in srcs.iter_mut() {
                             s.set_wanted(&wanted);
                         }

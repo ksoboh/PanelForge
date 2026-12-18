@@ -46,6 +46,7 @@ height = 480           # must equal the SVG's height
 refresh_ms = 1000      # how often values update (default 1000)
 history = 60           # samples kept for graphs (default 60)
 fonts = ["fonts/Roboto-Regular.ttf", "fonts/Roboto-Bold.ttf"]
+rgb_profile = "Teal"   # optional: OpenRGB profile for the case lights, used only if the user turns on "Use theme's RGB profile"
 ```
 
 `theme.svg` starts like this:

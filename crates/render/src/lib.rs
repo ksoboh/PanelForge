@@ -36,6 +36,9 @@ pub struct ThemeMeta {
     pub history: usize,
     #[serde(default)]
     pub animation: Option<AnimMeta>,
+    /// OpenRGB profile for the case lights, used when the user turns on `rgb_use_theme`
+    #[serde(default)]
+    pub rgb_profile: Option<String>,
 }
 fn default_refresh() -> u64 {
     1000

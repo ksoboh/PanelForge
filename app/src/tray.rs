@@ -48,7 +48,7 @@ fn placeholder_icon() -> Icon {
     Icon::from_rgba(px, 32, 32).expect("valid icon")
 }
 
-pub fn run(tx: Sender<Cmd>, status: &Mutex<String>, current_theme: &str, brightness: u8, animation: bool) -> Result<()> {
+pub fn run(tx: Sender<Cmd>, status: &Mutex<String>, current_theme: &str, brightness: u8, animation: bool, rgb_profile: &str, rgb_use_theme: bool) -> Result<()> {
     let menu = Menu::new();
     let theme_menu = Submenu::new("Theme", true);
     let theme_items: Vec<(String, CheckMenuItem)> = crate::list_themes()
@@ -78,6 +78,26 @@ pub fn run(tx: Sender<Cmd>, status: &Mutex<String>, current_theme: &str, brightn
     for (item, ..) in &autos {
         auto_menu.append(item)?;
     }
+    // Case RGB (OpenRGB profiles); the checked profile is the default, applied at start
+    let rgb_menu = Submenu::new("RGB lights", true);
+    let rgb_items: Vec<(String, CheckMenuItem)> = if crate::rgb::available() { crate::rgb::profiles() } else { Vec::new() }
+        .into_iter()
+        .map(|p| {
+            let item = CheckMenuItem::new(&p, true, p == rgb_profile, None);
+            (p, item)
+        })
+        .collect();
+    let rgb_dark_item = CheckMenuItem::new("Lights off with screen", true, crate::rgb::OFF_WITH_SCREEN.load(Ordering::SeqCst), None);
+    let rgb_theme_item = CheckMenuItem::new("Use theme's RGB profile", true, rgb_use_theme, None);
+    for (_, item) in &rgb_items {
+        rgb_menu.append(item)?;
+    }
+    rgb_menu.append(&PredefinedMenuItem::separator())?;
+    rgb_menu.append(&rgb_dark_item)?;
+    rgb_menu.append(&rgb_theme_item)?;
+    if !crate::system::is_admin() {
+        rgb_menu.append(&MenuItem::new("RAM colours need admin", false, None))?;
+    }
     let open_item = MenuItem::new("Open themes folder", true, None);
     let detect_item = MenuItem::new("Detect hardware", true, None);
     let config_item = MenuItem::new("Edit settings", true, None);
@@ -89,6 +109,9 @@ pub fn run(tx: Sender<Cmd>, status: &Mutex<String>, current_theme: &str, brightn
     menu.append(&PredefinedMenuItem::separator())?;
     menu.append(&off_item)?;
     menu.append(&auto_menu)?;
+    if !rgb_items.is_empty() {
+        menu.append(&rgb_menu)?; // hidden without OpenRGB or its profiles
+    }
     menu.append(&PredefinedMenuItem::separator())?;
     menu.append(&open_item)?;
     menu.append(&detect_item)?;
@@ -149,6 +172,19 @@ pub fn run(tx: Sender<Cmd>, status: &Mutex<String>, current_theme: &str, brightn
                 }
                 save(save_setting("brightness", &b.to_string()));
                 let _ = tx.send(Cmd::Brightness(*b));
+            } else if let Some((p, _)) = rgb_items.iter().find(|(_, i)| i.id() == id) {
+                for (v, i) in &rgb_items {
+                    i.set_checked(v == p);
+                }
+                save(save_setting("rgb_profile", &toml::Value::String(p.clone()).to_string()));
+                crate::rgb::set(p, true);
+            } else if id == rgb_dark_item.id() {
+                let on = rgb_dark_item.is_checked(); // muda already toggled it
+                crate::rgb::OFF_WITH_SCREEN.store(on, Ordering::SeqCst);
+                save(save_setting("rgb_off_with_screen", &on.to_string()));
+            } else if id == rgb_theme_item.id() {
+                save(save_setting("rgb_use_theme", &rgb_theme_item.is_checked().to_string()));
+                let _ = tx.send(Cmd::Reload); // picks the theme's (or the default) profile
             } else if let Some((folder, _)) = theme_items.iter().find(|(_, i)| i.id() == id) {
                 for (f, i) in &theme_items {
                     i.set_checked(f == folder);
