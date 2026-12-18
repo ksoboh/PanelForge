@@ -151,6 +151,20 @@ library, FPS from Intel [PresentMon](https://github.com/GameTechDev/PresentMon),
 
 `panelforge --detect` lists every sensor on your PC, its value and where it comes from.
 
+## RGB lights (optional)
+
+If [OpenRGB](https://openrgb.org/) is installed, the tray gets an **RGB** menu with your saved
+OpenRGB profiles. Pick one, and PanelForge runs OpenRGB once in the background to apply it.
+OpenRGB then closes, so nothing extra keeps running. Also in the menu:
+
+- **Default profile:** applied when PanelForge starts.
+- **Lights off with screen:** switches to an "off" profile (default `2 Black`) whenever the screen turns off.
+- **Use theme's RGB profile:** off by default. A theme can name a profile in `theme.toml` (`rgb_profile = "..."`).
+
+Make your profiles in OpenRGB first. RAM lighting needs admin, which PanelForge has when it
+starts from its logon task; a normal start hands over to that task by itself, with no prompt.
+Each change takes about 2–3 seconds.
+
 ## Command line
 
 ```text
