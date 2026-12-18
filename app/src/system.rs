@@ -38,6 +38,8 @@ pub fn setup_console(log: Option<std::path::PathBuf>) {
     let _ = log;
 }
 
+const LOCK: &str = "Local\\PanelForge.Display";
+
 /// One display instance per user session (a second one would fight over the COM port).
 /// Waits up to 5 s for a previous instance to finish (restart as admin, logon races).
 pub fn single_instance() -> bool {
@@ -45,7 +47,7 @@ pub fn single_instance() -> bool {
     // SAFETY: named mutex; the handle we keep stays open for the process lifetime.
     unsafe {
         use windows_sys::Win32::Foundation::{CloseHandle, GetLastError, ERROR_ALREADY_EXISTS};
-        let name: Vec<u16> = "Local\\PanelForge.Display".encode_utf16().chain([0]).collect();
+        let name: Vec<u16> = LOCK.encode_utf16().chain([0]).collect();
         for _ in 0..25 {
             let h = windows_sys::Win32::System::Threading::CreateMutexW(std::ptr::null(), 0, name.as_ptr());
             if GetLastError() != ERROR_ALREADY_EXISTS {
@@ -77,6 +79,49 @@ pub fn restart_as_admin() -> bool {
             1, // SW_SHOWNORMAL (ignored: we have no window)
         );
         return r as isize > 32;
+    }
+    #[cfg(not(windows))]
+    false
+}
+
+/// Start the logon task now: "highest privileges" means elevated with no UAC prompt. Only when
+/// the task runs this very exe (a dev build or second copy must not start the installed one).
+pub fn run_task() -> bool {
+    let schtasks = |args: &[&str]| {
+        let mut cmd = std::process::Command::new("schtasks");
+        cmd.args(args);
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            cmd.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+        }
+        cmd.output().ok().filter(|o| o.status.success())
+    };
+    let Ok(exe) = std::env::current_exe() else { return false };
+    let Some(xml) = schtasks(&["/Query", "/TN", TASK, "/XML"]) else { return false };
+    String::from_utf8_lossy(&xml.stdout).to_lowercase().contains(&exe.to_string_lossy().to_lowercase()) && schtasks(&["/Run", "/TN", TASK]).is_some()
+}
+
+/// Waits up to 5 s for another instance to hold the display lock (`/Run` also says
+/// "success" when the task doesn't start, e.g. on battery).
+pub fn wait_for_instance() -> bool {
+    #[cfg(windows)]
+    // SAFETY: OpenMutexW with a NUL-terminated name; the handle is closed at once.
+    unsafe {
+        use windows_sys::Win32::Foundation::{CloseHandle, GetLastError, ERROR_ACCESS_DENIED};
+        let name: Vec<u16> = LOCK.encode_utf16().chain([0]).collect();
+        for _ in 0..25 {
+            let h = windows_sys::Win32::System::Threading::OpenMutexW(0x0010_0000, 0, name.as_ptr()); // SYNCHRONIZE
+            if !h.is_null() {
+                CloseHandle(h);
+                return true;
+            }
+            if GetLastError() == ERROR_ACCESS_DENIED {
+                return true; // an elevated instance's lock
+            }
+            std::thread::sleep(std::time::Duration::from_millis(200));
+        }
+        return false;
     }
     #[cfg(not(windows))]
     false

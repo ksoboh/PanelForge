@@ -275,6 +275,20 @@ mod tests {
     }
 
     #[test]
+    fn task_restart_only_for_a_plain_unelevated_start() {
+        let a = |f: fn(&mut Args)| {
+            let mut a = Args::default();
+            f(&mut a);
+            a
+        };
+        assert!(task_restart(false, &a(|_| {})));
+        assert!(!task_restart(true, &a(|_| {}))); // elevated never restarts
+        assert!(!task_restart(false, &a(|a| a.background = true))); // the task's own start
+        assert!(!task_restart(false, &a(|a| a.window = true)));
+        assert!(!task_restart(false, &a(|a| a.theme = Some("x".into()))));
+    }
+
+    #[test]
     fn default_config_parses() {
         let cfg: Config = toml::from_str(DEFAULT_CONFIG).unwrap();
         assert_eq!((cfg.rgb_profile.as_str(), cfg.rgb_off_profile.as_str(), cfg.rgb_off_with_screen, cfg.rgb_use_theme), ("", "2 Black", false, false));
@@ -518,6 +532,13 @@ fn bench_screen(cfg: &Config) -> Result<()> {
     Ok(())
 }
 
+/// May the logon task stand in for this display run? It starts the exe with only `--background`
+/// and admin, so not when elevated, not for `--window`/`--theme` (it would drop them) and not for
+/// its own `--background` start (no loop if that still isn't elevated). CLI modes return earlier.
+fn task_restart(admin: bool, a: &Args) -> bool {
+    !admin && !a.background && !a.window && a.theme.is_none()
+}
+
 fn run() -> Result<()> {
     let args = parse_args()?;
     if args.list {
@@ -574,6 +595,10 @@ fn run() -> Result<()> {
     }
 
     // Display mode: render loop on a worker thread, tray (Win32 message loop) on this one.
+    let use_task = task_restart(system::is_admin(), &args);
+    if use_task && system::run_task() && system::wait_for_instance() {
+        return Ok(()); // the elevated copy from the logon task runs instead (no UAC)
+    }
     if !system::single_instance() {
         bail!("PanelForge is already running (see its tray icon)");
     }
@@ -596,7 +621,7 @@ fn run() -> Result<()> {
     power::AUTO_MONITORS.store(cfg.off_when_monitors_sleep, SeqCst);
     power::AUTO_SLEEP.store(cfg.off_when_pc_sleeps, SeqCst);
     power::start(tx.clone());
-    let r = tray::run(tx.clone(), &status, &current, cfg.brightness, cfg.animation, &cfg.rgb_profile, cfg.rgb_use_theme);
+    let r = tray::run(tx.clone(), &status, &current, cfg.brightness, cfg.animation, &cfg.rgb_profile, cfg.rgb_use_theme, use_task);
     let _ = tx.send(display::Cmd::Quit);
     let _ = worker.join(); // drops sources: stops the LHM helper and PresentMon
     r

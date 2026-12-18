@@ -48,7 +48,7 @@ fn placeholder_icon() -> Icon {
     Icon::from_rgba(px, 32, 32).expect("valid icon")
 }
 
-pub fn run(tx: Sender<Cmd>, status: &Mutex<String>, current_theme: &str, brightness: u8, animation: bool, rgb_profile: &str, rgb_use_theme: bool) -> Result<()> {
+pub fn run(tx: Sender<Cmd>, status: &Mutex<String>, current_theme: &str, brightness: u8, animation: bool, rgb_profile: &str, rgb_use_theme: bool, use_task: bool) -> Result<()> {
     let menu = Menu::new();
     let theme_menu = Submenu::new("Theme", true);
     let theme_items: Vec<(String, CheckMenuItem)> = crate::list_themes()
@@ -141,7 +141,8 @@ pub fn run(tx: Sender<Cmd>, status: &Mutex<String>, current_theme: &str, brightn
                 let _ = tx.send(Cmd::Quit);
                 return Ok(());
             } else if id == admin_item.id() {
-                if crate::system::restart_as_admin() {
+                // the logon task first (no UAC), else one UAC prompt
+                if (use_task && crate::system::run_task()) || crate::system::restart_as_admin() {
                     let _ = tx.send(Cmd::Quit); // the elevated copy waits for us to exit
                     return Ok(());
                 }
